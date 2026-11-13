@@ -1,41 +1,39 @@
 ---
 title: Everything This Blog Can Render
-description: A comprehensive test article exercising the blog's typography,
-  Markdown, code, mathematics, callouts, images, media, embeds, and article
-  metadata.
+description: A visual tour of typography, code, mathematics, callouts, images,
+  diagrams, audio, and video—all in one place.
 slug: blog-capabilities-showcase
 date: 2026-10-22
+updated: 2026-11-13
 tags:
   - Development
   - Design
-  - Testing
   - Writing
-coverAlt: Jason Shaw's default blog social-preview graphic
-coverCaption: The site's existing social-preview artwork, reused here to test
-  cover images and captions.
+coverAlt: Jason Shaw's blog artwork in graphite and sage
+coverCaption: Graphite, sage, and a little room for an idea.
 featured: false
 toc: true
 status: published
 ---
-This is not a normal article. It is a deliberately over-engineered tour of the blog's rendering capabilities: part style guide, part regression fixture, and part excuse to put nearly every supported element on one page.
+An exploration of everything a page can hold: quiet typography, expressive color, precise equations, detailed diagrams, and a small window onto the first steps on the Moon.
 
-<span class="text-lead text-sage">A publishing system should make ordinary writing feel effortless and unusually complicated writing feel possible.</span>
+<span class="text-lead text-sage">Good presentation gives every idea the space and shape it needs.</span>
 
-If you're reading this on the public site, the build, article route, date, tags, cover image, reading-time estimate, social metadata, and at least some of the publishing pipeline have already done their jobs. The rest of the page tests what happens *inside* the article.
+This showcase moves from the smallest details—an emphasized word or a superscript—to full-width tables, interactive disclosures, and moving images. Use **On this page** to explore a section, or scroll through the whole collection.
 
 <aside class="callout callout-note">
 
-**About this fixture:** Its intended initial state is **draft**. Nothing here claims to be a real research result. The external audio, video, and embed examples require network access and may be blocked by browsers or content providers. The private admin preview intentionally strips iframe embeds.
+**Take a closer look:** Expand a disclosure, copy a code sample, scroll a wide table, or play a clip. The examples invite a little interaction.
 
 </aside>
 
 ## Typography and inline formatting
 
-The baseline paragraph uses the regular article typeface and line height. It should remain readable on a phone, a large monitor, and in print. Here's **bold**, *italic*, ***bold italic***, ~~strikethrough~~, <u>underline</u>, and <mark>highlighted text</mark>, all on the same line.
+The baseline paragraph pairs a clear typeface with generous line spacing. Here's **bold**, *italic*, ***bold italic***, ~~strikethrough~~, <u>underline</u>, and <mark>highlighted text</mark>, all on the same line.
 
-`inline code` should be visually distinct from the surrounding text. A technical sentence might mention `const`, `Array.prototype.map()`, or a file such as `blog/pages/blog/[slug].astro`. Scientific notation can use x<sup>2</sup>, while chemical notation can use H<sub>2</sub>O. The <abbr title="Application Programming Interface">API</abbr> abbreviation should expose its expansion on hover where supported.
+`inline code` stands apart from the surrounding text. A technical sentence might mention `const`, `Array.prototype.map()`, or a file such as `telemetry.json`. Scientific notation can use x<sup>2</sup>, while chemical notation can use H<sub>2</sub>O. The <abbr title="Application Programming Interface">API</abbr> abbreviation reveals its expansion on hover where supported.
 
-This is a literal escaped asterisk: \*. This is a literal backtick: \`. Ordinary Markdown punctuation should not accidentally become formatting.
+Punctuation can take center stage, too: an asterisk \*, a backtick \`, an ampersand &, and an em dash —.
 
 ### Fonts
 
@@ -76,11 +74,11 @@ Styles can be combined: <span class="font-serif text-coral text-large">large cor
 
 ## Headings and navigation
 
-This post intentionally has enough level-two and level-three headings to activate the automatic **On this page** table of contents. On a narrow viewport, that navigation should move into the article flow rather than covering the text.
+The **On this page** table of contents offers a quick path between sections. On a narrow screen, it sits above the text for easy access.
 
 ### Level-three heading
 
-A third-level heading should appear as a nested entry in the table of contents.
+A third-level heading marks a smaller section within a larger idea.
 
 #### Level-four heading
 
@@ -88,21 +86,21 @@ The fourth level is supported in the body but intentionally not included in the 
 
 ##### Level-five heading
 
-Smaller still, though an article that needs too many of these may actually need an editor.
+Smaller still: a quiet label for the finer details.
 
 ###### Level-six heading
 
-The last native Markdown heading level. Civilization has decided six is enough.
+The smallest heading in the hierarchy. Six levels leave plenty of room for detail.
 
-[Jump back to typography](#typography-and-inline-formatting), [browse the writing archive](/blog#archive), or [visit the project repository](https://github.com/jasonshaw0/Personal-Site). A bare URL should also become a link: https://www.jason-shaw.com.
+[Jump back to typography](#typography-and-inline-formatting), [browse the writing archive](/blog#archive), or [explore NASA's Apollo 11 collection](https://www.nasa.gov/mission/apollo-11/). A full address can be a link, too: https://www.jason-shaw.com.
 
 ## Quotes, rules, and lists
 
 > Good tools should make the easy things simple and the hard things possible.
 >
-> A second paragraph inside the same quotation tests spacing and nesting.
+> A second paragraph gives a quotation room to develop its thought.
 >
-> > Nested quotations should remain visually understandable.
+> > A quotation within a quotation adds another layer of emphasis.
 
 A horizontal rule separates two thoughts without pretending to be a heading.
 
@@ -121,20 +119,22 @@ A horizontal rule separates two thoughts without pretending to be a heading.
 
 ### Ordered lists
 
-1. Draft the article.
-2. Preview the article.
-   1. Check desktop layout.
-   2. Check mobile layout.
-3. Publish only when you're happy with it.
-4. Check the actual deployment, because a successful commit isn't a successful build.
+1. Choose a clear night.
+2. Find a comfortable observing spot.
+   1. Look for an open view of the sky.
+   2. Let your eyes adjust to the darkness.
+3. Locate the Moon and its brightest features.
+4. Take a moment to appreciate the distance.
 
 ### Task lists
 
-- [x] Draft saved privately
-- [x] Basic Markdown represented
-- [ ] Verify media playback in a real browser
-- [ ] Verify mobile overflow and keyboard navigation
-- [ ] Publish only in an intentional test deployment
+<ul class="contains-task-list">
+  <li class="task-list-item"><label><input type="checkbox" checked disabled /> Binoculars packed</label></li>
+  <li class="task-list-item"><label><input type="checkbox" checked disabled /> Star chart ready</label></li>
+  <li class="task-list-item"><label><input type="checkbox" disabled /> Find the Sea of Tranquility</label></li>
+  <li class="task-list-item"><label><input type="checkbox" disabled /> Sketch the lunar terminator</label></li>
+  <li class="task-list-item"><label><input type="checkbox" disabled /> Spot a passing satellite</label></li>
+</ul>
 
 ## Callouts and expandable content
 
@@ -142,7 +142,7 @@ A horizontal rule separates two thoughts without pretending to be a heading.
 
 **Note**
 
-A general-purpose callout can contain **bold text**, *emphasis*, and a [link to the archive](/blog). It should have a subtle border and a quiet background.
+A subtle border and quiet background set this note apart, with room for **bold text**, *emphasis*, and a [link to the archive](/blog).
 
 </aside>
 
@@ -158,49 +158,49 @@ Use callouts sparingly. A little emphasis is useful; forty decorated boxes in a 
 
 **Warning**
 
-Embedded content depends on third parties. A working `<iframe>` in the published page may be absent from the private preview by design, and external media can fail without the Markdown being wrong.
+Bright screens can make faint stars harder to see. Lower your screen brightness and give your eyes time to adjust before looking up.
 
 </aside>
 
 <details>
 <summary>Expand this section for additional detail</summary>
 
-This content should start collapsed and expand when selected. It can contain ordinary paragraphs, **bold text**, and a list:
+An expandable section keeps extra detail close at hand, with room for paragraphs, **bold text**, and a list:
 
 - A first detail.
 - A second detail.
 
-The `<details>` element should also work by keyboard.
+You can also focus the disclosure heading with Tab and toggle it with Enter or Space.
 
 </details>
 
 <details open>
 <summary>This second disclosure starts open</summary>
 
-Its `open` attribute demonstrates a different initial state. Collapse it to check the interaction.
+Some details deserve to be visible at first glance. Collapse this section to tuck them away.
 
 </details>
 
 ## Code and syntax highlighting
 
-Inline snippets are useful, but fenced code blocks are where a technical blog earns its keep. Published code blocks should show a **language label**, highlighted syntax, horizontal scrolling for long lines, and a **Copy code** button.
+Code blocks combine a **language label**, highlighted syntax, horizontal scrolling for long lines, and a **Copy code** button. The examples below show how different languages look side by side.
 
 ### TypeScript
 
 ```typescript
-interface Article {
-  title: string;
-  tags: string[];
-  published: boolean;
+interface Mission {
+  name: string;
+  crew: string[];
+  destination: string;
 }
 
-const article: Article = {
-  title: "Everything This Blog Can Render",
-  tags: ["Development", "Design", "Testing"],
-  published: false,
+const mission: Mission = {
+  name: "Apollo 11",
+  crew: ["Neil Armstrong", "Buzz Aldrin", "Michael Collins"],
+  destination: "Moon",
 };
 
-const summary = `${article.title} (${article.tags.join(", ")})`;
+const summary = `${mission.name}: ${mission.crew.join(", ")}`;
 console.log(summary);
 ```
 
@@ -217,47 +217,46 @@ class Stepper:
     def steps_for_angle(self, degrees: float) -> int:
         return round(self.steps_per_revolution * self.microsteps * degrees / 360)
 
-print(Stepper().steps_for_angle(90))  # 800
+print(Stepper().steps_for_angle(90))
 ```
 
 ### Shell
 
 ```bash
-npm ci
-npm run check
-npm run test:blog
-npm run build
+mkdir -p observations
+printf 'Moon: clear skies\n' > observations/tonight.txt
+cat observations/tonight.txt
 ```
 
 ### JSON
 
 ```json
 {
-  "status": "draft",
-  "toc": true,
-  "featured": true,
-  "tags": ["Development", "Design", "Testing", "Writing"]
+  "mission": "Apollo 11",
+  "year": 1969,
+  "destination": "Moon",
+  "crew": ["Armstrong", "Aldrin", "Collins"]
 }
 ```
 
 ### Diff
 
 ```diff
-- const published = true;
-+ const published = false;
-  console.log("Keep the sample private until reviewed.");
+- const distance = 384400;
++ const distanceKm = 384400;
+  console.log("Average Earth–Moon distance");
 ```
 
 ### An intentionally long line
 
 ```javascript
-const thisLineIsLongEnoughToTestHorizontalOverflow = "ABCDEFGHIJKLMNOPQRSTUVWXYZ / 0123456789 / a path with several directories / yet more text / and finally something at the far right";
+const observationLog = "Clear skies / a bright lunar crescent / long shadows along the terminator / a satellite crossing overhead / one last look before the clouds roll in";
 ```
 
-A block without a language should still render and offer a copy control:
+A plain-text block gives a simple sequence its own space:
 
 ```
-SOURCE -> MARKDOWN -> STATIC HTML -> READER
+EARTH -> TRANSIT -> MOON
 ```
 
 ## Tables and horizontal overflow
@@ -265,26 +264,26 @@ SOURCE -> MARKDOWN -> STATIC HTML -> READER
 | Capability | Example | Expected result |
 | :--- | :---: | ---: |
 | Typography | Bold, italic, highlights | Styled text |
-| Mathematics | Inline and display equations | KaTeX |
+| Mathematics | Inline and display equations | Typeset notation |
 | Code | TypeScript and Python | Highlighted blocks |
 | Tables | This very table | Readable columns |
 
-The next table is intentionally wider than a phone. On the published site, it should stay inside a horizontally scrollable region instead of stretching the entire layout.
+The next table is intentionally wider than a phone. Scroll sideways to explore its columns without losing your place on the page.
 
-| Test ID | Markdown | HTML | Math | Code | Images | Media | Embeds | Mobile result |
+| Collection | Typography | Callouts | Math | Code | Images | Media | Embeds | Navigation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A-001 | Pass | Pass | Pass | Pass | Pending | Pending | Pending | Pending |
-| A-002 | Inline | Callouts | Fractions | Python | Figures | Video | iframe | Horizontal scroll |
+| Essentials | Emphasis | Notes | Equations | TypeScript | Artwork | Audio | Apollo 11 | Section links |
+| Details | Color | Tips | Fractions | Python | Figures | Video | YouTube | Horizontal scroll |
 
 <table>
-<caption>A second table with a native HTML caption.</caption>
+<caption>A compact table with a caption and column headings.</caption>
 <thead><tr><th scope="col">Measurement</th><th scope="col">Value</th></tr></thead>
 <tbody><tr><td>Article layout</td><td>Responsive</td></tr><tr><td>Table width</td><td>Constrained by a scrolling wrapper</td></tr></tbody>
 </table>
 
 ## Mathematics and technical notation
 
-Inline mathematics should flow with a sentence: $E = mc^2$, $\theta = \frac{\pi}{2}$, and $\omega = \frac{2\pi}{T}$.
+Inline mathematics flows with a sentence: $E = mc^2$, $\theta = \frac{\pi}{2}$, and $\omega = \frac{2\pi}{T}$.
 
 Display mathematics deserves its own line. For a simple integral:
 
@@ -292,7 +291,7 @@ $$
 \int_0^1 x^2\,dx = \left[\frac{x^3}{3}\right]_0^1 = \frac{1}{3}
 $$
 
-A matrix is a useful test of taller expressions:
+A rotation matrix brings several rows of notation together:
 
 $$
 \begin{bmatrix}
@@ -311,37 +310,37 @@ N_{\text{steps}} &= \frac{\theta}{360^{\circ}} \, N_{\text{full}}\, \mu \\
 \end{aligned}
 $$
 
-The private preview and the public article should render these with KaTeX. Extremely wide equations should scroll rather than escape the content area.
+Fractions, matrices, and aligned equations give technical ideas room to breathe. Wide expressions stay within a horizontally scrollable area.
 
 ## Images, figures, and diagrams
 
-An ordinary Markdown image should be responsive, have alternate text, and respect the reading-column width:
+A simple image follows the width of the reading column:
 
-![The blog's default sharing graphic, used as an inline image test](/blog-og.png)
+![Jason Shaw's blog artwork in graphite and sage](/blog-og.png)
 
 The same asset can appear in a semantic figure with a caption:
 
 <figure>
-  <img src="/blog-og.png" alt="The site's blog social-preview graphic" loading="lazy" />
+  <img src="/blog-og.png" alt="Jason Shaw's blog artwork in graphite and sage" loading="lazy" />
   <figcaption>Figure 1. Existing site artwork presented as a captioned image.</figcaption>
 </figure>
 
 ### Inline vector diagram
 
 <figure>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" role="img" aria-label="Three-stage publishing pipeline: Markdown source flows to an Astro build and then to an HTML article">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" role="img" aria-label="A journey from Earth, through lunar orbit, to the Moon's surface">
     <rect x="8" y="25" width="184" height="94" rx="8" fill="#20282a" stroke="#bfd4cd" />
     <rect x="228" y="25" width="184" height="94" rx="8" fill="#20282a" stroke="#9fc8ef" />
     <rect x="448" y="25" width="184" height="94" rx="8" fill="#20282a" stroke="#edd19e" />
     <path d="M192 72 L228 72 M412 72 L448 72" stroke="#a1aba6" stroke-width="3" />
-    <text x="100" y="79" fill="#bfd4cd" font-size="17" text-anchor="middle">Markdown</text>
-    <text x="320" y="79" fill="#9fc8ef" font-size="17" text-anchor="middle">Astro build</text>
-    <text x="540" y="79" fill="#edd19e" font-size="17" text-anchor="middle">HTML article</text>
+    <text x="100" y="79" fill="#bfd4cd" font-size="17" text-anchor="middle">Earth</text>
+    <text x="320" y="79" fill="#9fc8ef" font-size="17" text-anchor="middle">Lunar orbit</text>
+    <text x="540" y="79" fill="#edd19e" font-size="17" text-anchor="middle">Moon's surface</text>
   </svg>
-  <figcaption>Figure 2. Inline SVG does not require a separate image upload.</figcaption>
+  <figcaption>Figure 2. Three stages of a journey, illustrated with crisp vector shapes and color.</figcaption>
 </figure>
 
-This is a safe, static SVG example. It should not need inline scripts, external resources, or animation to communicate the diagram.
+Vector lines and labels stay sharp as the diagram scales from a phone to a wide display.
 
 ## Audio, video, and third-party embeds
 
@@ -354,64 +353,39 @@ The following video uses a publicly hosted example MP4. Playback depends on the 
     <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
     Your browser does not support HTML video.
   </video>
-  <figcaption>Sample video hosted by MDN. Test playback controls, sizing, and mobile responsiveness.</figcaption>
+  <figcaption>A quiet moment in the garden. Sample footage hosted by MDN.</figcaption>
 </figure>
 
 ### HTML audio
 
 <audio controls src="https://www.w3schools.com/html/horse.mp3">Your browser does not support HTML audio.</audio>
 
-The audio sample is deliberately short. Check that controls appear and work; it is not meant to play automatically.
+An unmistakable sound in a compact player: a horse's whinny. Press play to listen.
 
 ### Embedded iframe
 
-<iframe title="Public-video embed test" src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ" loading="lazy" allowfullscreen></iframe>
+<figure>
+  <iframe title="Apollo 11: Neil Armstrong's first steps on the Moon — NASA restored footage" src="https://www.youtube-nocookie.com/embed/S9HdPi9Ikhk?start=180&end=270" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <figcaption>Neil Armstrong's first steps on the Moon, July 1969. A short excerpt from NASA's restored Apollo 11 moonwalk footage.</figcaption>
+</figure>
 
-**Preview difference:** The private admin preview sanitizes iframes, so the embedded player may not appear there. The public Astro renderer permits the iframe markup, although YouTube and browser policies can still prevent playback. This distinction is intentional, not a failed test.
+[Watch the full restored moonwalk on YouTube](https://www.youtube.com/watch?v=S9HdPi9Ikhk&t=180s).
 
 ## Footnotes and references
 
-A short note can cite an explanation without sending every reader away mid-sentence.[^one] A second footnote checks multiple references.[^two]
+A short note can add context without sending every reader away mid-sentence.[^one] A second reference leaves room for a longer detour.[^two]
 
-An article also has plain internal and external links, auto-linked URLs, and heading anchors. They should be navigable with a keyboard and visually identifiable without relying solely on color.
+Section links, full addresses, and external references connect a page to the world around it. Their underlines make them recognizable alongside the surrounding text.
 
-[^one]: This is a footnote rendered from GitHub-Flavored Markdown syntax. It should appear in the footnotes area after the article body.
-[^two]: This test post uses existing local artwork and external sample media; those are rendering fixtures, not claims about original research.
+[^one]: Footnotes collect supporting details at the end of the page. The return arrow takes you back to the sentence you were reading.
+[^two]: NASA's [restored Apollo 11 moonwalk](https://plus.nasa.gov/video/restored-apollo-11-moonwalk/) offers a longer look at the astronauts' time on the lunar surface.
 
-## Metadata, discovery, and the publishing lifecycle
+## The whole picture
 
-Much of a blog's capability is *around* the article rather than within it. These settings are deliberately populated in the YAML frontmatter:
+Small details add up: the rhythm of a paragraph, the alignment of an equation, a caption beneath an image, and a moving glimpse of another world. Together, they give a page enough range for a brief observation or a much deeper exploration.
 
-- **Title and description:** used in the article header and social previews.
-- **Slug:** intended URL `/blog/blog-capabilities-showcase` once published.
-- **Date and updated date:** author-facing publication time plus an update label.
-- **Tags:** links back to tag-filtered archive entries and can connect related posts.
-- **Cover, alt text, and caption:** displayed before the article body.
-- **Featured flag:** shown as a label on the current compact archive card.
-- **Table of contents:** enabled and generated from level-two and level-three headings when at least three exist.
-- **Status:** `draft`, which should exclude this page from public routes, RSS, sitemap, archive, and related-post lists until deliberately published.
-
-When this article is published intentionally, verify the generated canonical URL, Open Graph and Twitter image metadata, `BlogPosting` structured data, reading-time label, RSS entry, sitemap entry, archive filters, and previous/next article navigation. The related-post block requires another published post with a matching tag. These behaviors cannot be fully demonstrated by the body content alone.
-
-The administration interface separately supports autosaving, full-screen editing, split preview, a reading dialog, image uploads, revision history, publication, unpublishing, and deleting. Those are **workflow tests**, not Markdown constructs. Do not mistake an article rendering correctly for proof that every administrative operation works.
-
-## Final rendering checklist
-
-- [ ] Headings produce a usable table of contents.
-- [ ] Inline formatting, font families, sizes, colors, and alignment render.
-- [ ] Quotes, ordered lists, nested lists, task lists, and rules look correct.
-- [ ] Note, tip, warning, and disclosure blocks behave correctly.
-- [ ] Syntax highlighting, labels, long-line scrolling, and copying work.
-- [ ] Markdown and HTML tables remain usable on narrow screens.
-- [ ] Inline and display mathematics render without clipping.
-- [ ] Cover image, image captions, and SVG scale correctly.
-- [ ] Audio and video controls work where permitted.
-- [ ] Public iframe renders, with the known private-preview difference.
-- [ ] Footnotes and links remain navigable.
-- [ ] Print styles produce a readable paper/PDF rendering.
-- [ ] Private draft is absent from all public outputs before publication.
-- [ ] After intentional publication, metadata, RSS, sitemap, archive, pagination, and related articles are correct.
+Return to the [typography examples](#typography-and-inline-formatting), revisit the [Apollo 11 clip](#embedded-iframe), or explore [more writing](/blog).
 
 ---
 
-<small class="text-muted">End of fixture. This is a formatting stress test, not an announcement or a production article. If everything above looks effortless, the renderer has done something right.</small>
+<small class="text-muted">A page of possibilities, down to the smallest detail.</small>
