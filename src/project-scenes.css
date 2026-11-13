@@ -25,6 +25,25 @@
   .project-slide.is-selected .project-category > span::before { width: 22px; background: #b0d3c0; }
   .project-link { border-radius: 5px; box-shadow: inset 0 1px 0 #d3f3dc12, 0 2px 5px #0003; }
 
+  /* A knight and search path introduce the Rust chess engine. */
+  .crustacean-visual { width: min(100%, 590px); height: 100%; display: flex; align-items: center; gap: 28px; color: var(--scene-accent); }
+  .chess-study { width: 53%; max-height: 100%; min-width: 0; filter: drop-shadow(8px 13px 14px #0003); }
+  .chess-caption { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .chess-caption > strong { font: 450 clamp(24px, 2.7vw, 38px)/1.15 var(--display); letter-spacing: -.045em; color: #d0d7d2; }
+  .chess-methods { display: flex; flex-direction: column; gap: 10px; font: 8px/1.5 var(--mono); }
+  .chess-methods > span { border-left: 1px solid #62847a66; padding-left: 10px; }
+  @media (max-width: 700px) {
+    .crustacean-visual { gap: 12px; }
+    .chess-caption { gap: 12px; }
+    .chess-caption > strong { font-size: 22px; }
+    .chess-caption .visual-kicker { font-size: 5px; }
+    .chess-methods { font-size: 6px; }
+  }
+  @media (max-height: 570px) and (min-width: 701px), (max-width: 700px) and (max-height: 760px) {
+    .chess-caption > .visual-kicker, .chess-methods { display: none; }
+    .chess-caption > strong { font-size: 20px; }
+  }
+
   /* The CAD cover separates from the body, echoing the profile's layered stack. */
   .cad-object { overflow: visible; }
   .cad-lid { transform: translateY(0); transition: transform .75s cubic-bezier(.22, 1, .36, 1); }

@@ -5,6 +5,25 @@ import type { Project } from '../content'
 export function ProjectArt({ variant }: { variant: Project['visual'] }) {
   return <div className={`project-art project-study art-${variant}`} aria-hidden="true">
     <span className="art-corner top-left"/><span className="art-corner bottom-right"/>
+    {variant === 'crustacean' && <div className="crustacean-visual">
+      <svg className="chess-study" viewBox="0 0 300 280" fill="none">
+        <g transform="translate(28 18) rotate(-6 120 120)">
+          <rect x="-5" y="-5" width="250" height="250" rx="5" fill="#142021" stroke="currentColor" strokeOpacity=".5"/>
+          {Array.from({length: 64}, (_, i) => <rect key={i} x={(i % 8) * 30} y={Math.floor(i / 8) * 30} width="30" height="30" fill={(i + Math.floor(i / 8)) % 2 === 0 ? '#74988c' : '#263d38'} fillOpacity=".35"/>)}
+          <path d="M75 195h60v-30" stroke="#c4decb" strokeWidth="2" strokeDasharray="4 5"/>
+          <circle cx="75" cy="195" r="5" fill="#c4decb"/>
+          <rect x="121" y="151" width="28" height="28" rx="3" stroke="#c4decb"/>
+        </g>
+        <g stroke="#c6dfd0" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M106 202h91l-5-15h-81Z" fill="#405f54"/>
+          <path d="M117 181c2-24 23-29 28-52l-18 9-22-12 15-30 24-19 2-25 18 17 20 4c24 27 22 62 9 108Z" fill="#78998b"/>
+          <path d="m144 77 14 18-12 23m18-49 9 29c15 29 4 59-10 83M120 96l13 3m-22 24 15 3" stroke="#263e35"/>
+          <circle cx="143" cy="96" r="3" fill="#172a23" stroke="none"/>
+          <path d="M117 181h76M106 202h91"/>
+        </g>
+      </svg>
+      <div className="chess-caption"><span className="visual-kicker">CRUSTACEAN / CHESS ENGINE</span><strong>A move.<br/>A search.<br/>A reply.</strong><div className="chess-methods"><span>Alpha-beta search</span><span>Rust → WebAssembly</span></div></div>
+    </div>}
     {variant === 'cad' && <div className="cad-visual">
       <span className="visual-kicker">SOURCE → GEOMETRY → EVIDENCE</span>
       <svg className="cad-object" viewBox="0 0 480 260" fill="none">
