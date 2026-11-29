@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Chrome, Github } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Chrome, Github, Globe } from 'lucide-react'
 import { projects } from '../content'
 import { ProjectScene } from './ProjectScene'
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference'
@@ -83,7 +83,7 @@ export function ProjectCarousel() {
           <div className="project-detail"><div className="project-category"><span>{project.category}</span></div>
             <h2>{project.title}</h2><p>{project.description}</p>
             <div className="project-bottom"><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.linkLabel}: ${project.title}`}>{project.visual === 'dates' ? <Chrome size={15}/> : <Github size={15}/>}<span>{project.linkLabel}</span><ArrowUpRight size={14}/></a>
+              <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.linkLabel}: ${project.title}`}><LinkIcon href={project.href}/><span>{project.linkLabel}</span><ArrowUpRight size={14}/></a>
             </div>
           </div>
         </div>)}
@@ -95,4 +95,12 @@ export function ProjectCarousel() {
     <div className="carousel-footer"><div className="carousel-position"><span className="current-slide" aria-live="polite" aria-atomic="true">{String(selected + 1).padStart(2, '0')} <span className="sr-only">of {projects.length} projects</span></span><div className="carousel-progress" aria-hidden="true"><span style={{width: `${((selected + 1) / projects.length) * 100}%`}}/></div><span aria-hidden="true">{String(projects.length).padStart(2, '0')}</span></div>
     </div>
   </div>
+}
+
+// The link icon follows the destination: Chrome Web Store, GitHub, or any other site.
+function LinkIcon({ href }: { href: string }) {
+  const host = new URL(href).hostname
+  if (host === 'chromewebstore.google.com') return <Chrome size={15}/>
+  if (host === 'github.com') return <Github size={15}/>
+  return <Globe size={15}/>
 }

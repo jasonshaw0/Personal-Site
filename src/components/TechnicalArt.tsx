@@ -5,6 +5,76 @@ import type { Project } from '../content'
 export function ProjectArt({ variant }: { variant: Project['visual'] }) {
   return <div className={`project-art project-study art-${variant}`} aria-hidden="true">
     <span className="art-corner top-left"/><span className="art-corner bottom-right"/>
+    {variant === 'textype' && <div className="split-visual">
+      <svg className="split-figure" viewBox="0 0 300 280" fill="none">
+        <g transform="rotate(-4 150 140)">
+          <rect x="18" y="42" width="264" height="196" rx="6" fill="#1f2422" stroke="currentColor" strokeOpacity=".45"/>
+          <text x="36" y="66" fill="currentColor" fillOpacity=".6" className="svg-mono" fontSize="6" letterSpacing="1">LEVEL 3 / CALCULUS</text>
+          <g className="math-render" fill="#e1ddcf">
+            <text x="44" y="142" fontSize="48">∫</text>
+            <text x="68" y="96" fontSize="11">∞</text>
+            <text x="58" y="154" fontSize="11">0</text>
+            <text x="86" y="132" fontSize="26" fontStyle="italic">e</text>
+            <text x="101" y="114" fontSize="12"><tspan>−</tspan><tspan fontStyle="italic">x</tspan><tspan>²</tspan></text>
+            <text x="132" y="132" fontSize="26"><tspan>d</tspan><tspan fontStyle="italic">x</tspan></text>
+            <text x="172" y="130" fontSize="22">=</text>
+            <text x="200" y="118" fontSize="20"><tspan>√</tspan><tspan fontStyle="italic">π</tspan></text>
+            <path d="M198 126h36" stroke="#e1ddcf" strokeWidth="1.2"/>
+            <text x="209" y="148" fontSize="20">2</text>
+          </g>
+          <path d="M36 176h228" stroke="currentColor" strokeOpacity=".25"/>
+          <text className="svg-mono" x="36" y="198" fontSize="7.5"><tspan fill="#e1ddcf">{String.raw`\int_0^\infty e^{-x^2}\,dx`}</tspan><tspan fill="currentColor" fillOpacity=".35">{String.raw` = \frac{\sqrt{\pi}}{2}`}</tspan></text>
+          <rect className="type-caret" x="153.5" y="190" width="1.2" height="10" fill="currentColor"/>
+          <g className="svg-mono" fontSize="6" letterSpacing="1" fill="currentColor" fillOpacity=".6"><text x="36" y="224">214 CPM</text><text x="88" y="224">98% ACC</text></g>
+          <path d="M218 221h46" stroke="currentColor" strokeOpacity=".2" strokeWidth="2"/><path d="M218 221h29" stroke="currentColor" strokeWidth="2"/>
+        </g>
+      </svg>
+      <div className="split-caption"><span className="visual-kicker">TEXTYPE / LATEX TRAINER</span><strong>Read it.<br/>Type it.<br/>Learn it.</strong><div className="split-methods"><span>Equivalence-aware matching</span><span>Five difficulties</span></div></div>
+    </div>}
+    {variant === 'componentstudio' && <div className="split-visual">
+      <svg className="split-figure" viewBox="0 0 300 280" fill="none">
+        <circle cx="30" cy="40" r="11" fill="#4a5170" stroke="currentColor" strokeOpacity=".5"/>
+        <rect x="48" y="31" width="44" height="7" rx="2" fill="#d6daea" fillOpacity=".75"/>
+        <rect x="97" y="31" width="18" height="7" rx="2" fill="currentColor" fillOpacity=".55"/>
+        <rect x="48" y="43" width="28" height="4" rx="2" fill="currentColor" fillOpacity=".25"/>
+        <rect x="48" y="58" width="232" height="196" rx="6" fill="#1e2228" stroke="currentColor" strokeOpacity=".4"/>
+        <path d="M51 58a3 3 0 0 0-3 3v190a3 3 0 0 0 3 3" stroke="currentColor" strokeWidth="3"/>
+        <rect x="64" y="74" width="72" height="9" rx="2" fill="#e2e5f0" fillOpacity=".85"/>
+        <rect x="64" y="90" width="132" height="5" rx="2" fill="currentColor" fillOpacity=".35"/>
+        <rect x="64" y="100" width="108" height="5" rx="2" fill="currentColor" fillOpacity=".35"/>
+        <rect x="222" y="72" width="40" height="40" rx="4" fill="#2c3240" stroke="currentColor" strokeOpacity=".4"/>
+        <path d="m228 104 10-12 7 8 5-5 8 9Z" fill="currentColor" fillOpacity=".45"/><circle cx="250" cy="82" r="3" fill="currentColor" fillOpacity=".55"/>
+        <rect className="edit-outline" x="58" y="66" width="210" height="52" rx="3" stroke="#d6dcf2" strokeDasharray="3 3"/>
+        <rect x="58" y="60" width="38" height="9" rx="2" fill="#d6dcf2"/>
+        <text x="62" y="67" fill="#1e2228" className="svg-mono" fontSize="5.5" letterSpacing=".6">SECTION</text>
+        <path d="M64 132h200" stroke="currentColor" strokeOpacity=".25"/>
+        <rect x="64" y="146" width="98" height="56" rx="4" fill="#2a2f3a"/><rect x="166" y="146" width="98" height="27" rx="4" fill="#323848"/><rect x="166" y="175" width="98" height="27" rx="4" fill="#262b35"/>
+        <path d="m74 194 22-24 16 16 10-9 22 17Z" fill="currentColor" fillOpacity=".2"/>
+        <rect x="64" y="218" width="64" height="20" rx="3" fill="#5865a8" fillOpacity=".85"/>
+        <rect x="134" y="218" width="50" height="20" rx="3" fill="#3a404c"/>
+        <g className="svg-mono" fontSize="6.5" fill="#e6e8f2"><text x="74" y="231">DOWNLOAD</text><text x="146" y="231">DOCS</text></g>
+      </svg>
+      <div className="split-caption"><span className="visual-kicker">COMPONENT STUDIO / DISCORD</span><strong>Compose.<br/>Preview.<br/>Export.</strong><div className="split-methods"><span>Components V2</span><span>JSON + discord.js</span></div></div>
+    </div>}
+    {variant === 'spanwatch' && <div className="split-visual">
+      <svg className="split-figure" viewBox="0 0 300 280" fill="none">
+        <g className="span-writes"><rect x="58" y="44" width="10" height="186" fill="currentColor" fillOpacity=".1" stroke="currentColor" strokeOpacity=".5" strokeDasharray="2 3"/><rect x="202" y="44" width="10" height="186" fill="currentColor" fillOpacity=".1" stroke="currentColor" strokeOpacity=".5" strokeDasharray="2 3"/></g>
+        <g className="svg-mono" fontSize="6" letterSpacing="1" fill="currentColor"><text x="50" y="38">W1</text><text x="194" y="38">W2</text></g>
+        <g className="svg-mono" fontSize="6.5" letterSpacing=".6" fill="currentColor" fillOpacity=".75"><text x="30" y="72">HEADER</text><text x="30" y="122">CHECKSUM</text><text x="30" y="172">TRAILER</text></g>
+        <rect x="30" y="78" width="60" height="12" rx="2" fill="#3c5059" stroke="currentColor" strokeOpacity=".6"/>
+        <rect x="30" y="128" width="60" height="12" rx="2" fill="#3c5059" stroke="currentColor" strokeOpacity=".6"/>
+        <rect x="160" y="128" width="100" height="12" rx="2" fill="#3c5059" stroke="currentColor" strokeOpacity=".6"/>
+        <rect x="226" y="178" width="44" height="12" rx="2" fill="#263239" stroke="currentColor" strokeOpacity=".3"/>
+        <rect className="span-witness" x="58" y="78" width="10" height="12" fill="#d8e6ee"/>
+        <rect className="span-witness" x="58" y="128" width="10" height="12" fill="#d8e6ee"/>
+        <rect x="202" y="128" width="10" height="12" stroke="#d8e6ee" strokeWidth="1"/>
+        <g stroke="currentColor"><circle cx="282" cy="84" r="3.5" fill="currentColor"/><circle cx="282" cy="134" r="3.5" fill="currentColor"/><circle cx="282" cy="184" r="3.5" strokeOpacity=".5"/></g>
+        <path d="M24 230h256" stroke="currentColor" strokeOpacity=".55"/>
+        <g stroke="currentColor" strokeOpacity=".55">{[30, 90, 160, 260].map(x => <path key={x} d={`M${x} 226v8`}/>)}</g>
+        <g className="svg-mono" fontSize="6" fill="currentColor" fillOpacity=".7"><text x="28" y="246">0</text><text x="84" y="246">64</text><text x="152" y="246">512</text><text x="250" y="246">1024</text></g>
+      </svg>
+      <div className="split-caption"><span className="visual-kicker">SPANWATCH / RUST</span><strong>Many writes.<br/>One hit each.<br/>With a reason.</strong><div className="split-methods"><span>Centered interval tree</span><span>Exact overlap witnesses</span></div></div>
+    </div>}
     {variant === 'crustacean' && <div className="crustacean-visual">
       <svg className="chess-study" viewBox="0 0 300 280" fill="none">
         <g transform="translate(28 18) rotate(-6 120 120)">
