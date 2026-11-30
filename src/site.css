@@ -134,6 +134,7 @@ main:focus { outline: none; }
 .footnote-path { font: 13px/20px var(--mono); color: #f7f1e3; }
 .footnote-note { color: var(--dim); }
 .footnote-note a { margin-left: 4px; font-size: 13px; line-height: 22px; color: var(--accent); }
+.footnote-elsewhere { display: none; }
 
 @container (max-width: 600px) {
   .project-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -156,16 +157,18 @@ main:focus { outline: none; }
   .site { display: block; padding: 0 20px 40px; }
   .sidebar { position: static; max-height: none; overflow: visible; gap: 24px; padding-top: 40px; }
   .name { font-size: clamp(44px, 12vw, 56px); line-height: 1.07; margin-bottom: -8px; }
-  .lead { font-size: 20px; line-height: 30px; }
-  .page-nav ul { flex-direction: row; flex-wrap: wrap; gap: 0 18px; }
-  .page-nav a { font: 400 14px/22px var(--sans); padding: 8px 0; gap: 0; }
-  .page-nav .marker { display: none; }
-  .page-nav a[aria-current] { color: var(--muted); }
-  .page-nav a:hover { color: var(--text); }
-  .elsewhere { padding-top: 16px; }
+  .lead { font-size: 16px; line-height: 27px; }
+  .lead span { font-size: 21px; line-height: 31px; }
+  /* One column: section headings do the navigating, and external links move to the footer. */
+  .page-nav, .elsewhere { display: none; }
+  .footnote-elsewhere { display: block; margin-bottom: 16px; }
+  .footnote-elsewhere ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; }
+  .footnote-elsewhere a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--text-secondary); }
+  .footnote-elsewhere a span { margin-left: 4px; color: var(--meta); }
+  .footnote-elsewhere a:hover { color: var(--text); }
   .main { padding-top: 56px; }
   .section-toggle { font-size: 28px; line-height: 34px; }
-  .elsewhere a, .head-link, .links a, .accent-link { display: inline-block; padding-block: 6px; }
+  .head-link, .links a, .accent-link { display: inline-block; padding-block: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

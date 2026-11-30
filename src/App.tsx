@@ -15,6 +15,14 @@ const sections = [
 ] as const
 type SectionId = typeof sections[number]['id']
 
+const elsewhere = [
+  { label: 'GitHub', href: profile.github },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'RSS', href: '/rss.xml' },
+]
+const ElsewhereLinks = () => <ul>{elsewhere.map(link =>
+  <li key={link.href}><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
+
 const storageKey = 'collapsed-sections'
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`
 const summaries: Record<SectionId, string> = {
@@ -113,11 +121,7 @@ export function App() {
       </nav>
       <div className="elsewhere">
         <h2>Elsewhere</h2>
-        <ul>
-          <li><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href="/rss.xml">RSS <span aria-hidden="true">↗</span></a></li>
-        </ul>
+        <ElsewhereLinks />
       </div>
     </header>
 
@@ -176,6 +180,7 @@ export function App() {
       </Section>
 
       <footer className="footnote">
+        <nav className="footnote-elsewhere" aria-label="Elsewhere"><ElsewhereLinks /></nav>
         <p className="footnote-path">~/jason-shaw.com</p>
         <p className="footnote-note">An open-source personal website <a href={profile.siteSource}>Steal my code <span aria-hidden="true">↗</span></a></p>
       </footer>
