@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/newsreader/wght.css'
+import '@fontsource-variable/newsreader/wght-italic.css'
 import '@fontsource-variable/instrument-sans'
 import '@fontsource-variable/syne'
 import '@fontsource/ibm-plex-mono/latin-400.css'
@@ -12,8 +14,9 @@ interface Props {
   article?: { date: Date; updated?: Date; tags: string[] }
   noindex?: boolean
   index?: boolean
+  section?: 'writing' | 'projects'
 }
-const { title, description, image = '/blog-og.png', article, noindex = false, index = false } = Astro.props
+const { title, description, image = '/blog-og.png', article, noindex = false, index = false, section = 'writing' } = Astro.props
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site)
 const imageUrl = new URL(image, Astro.site)
 ---
@@ -22,7 +25,7 @@ const imageUrl = new URL(image, Astro.site)
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111315" />
+    <meta name="theme-color" content="#111314" />
     <title>{title} — Jason Shaw</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -56,19 +59,17 @@ const imageUrl = new URL(image, Astro.site)
   <body class:list={{ 'blog-index': index }}>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="blog-header shell">
-      <a class="blog-brand" href="/blog" aria-label="Jason Shaw · Writing">
-        <span class="blog-wordmark" aria-hidden="true"><svg viewBox="0 0 76 100"><path d="M17 3H73V61C73 86 60 99 36 99 12 99 0 85 0 63H20C20 75 25 81 36 81 48 81 53 74 53 61V21H17Z" fill="currentColor"/></svg>ason <span>shaw.</span></span>
-        <span class="brand-divider" aria-hidden="true"></span><span class="brand-label">Writing</span>
-      </a>
-      <nav aria-label="Writing navigation">
-        <a href="/blog#archive">Archive</a><a href="/rss.xml">RSS <span aria-hidden="true">↗</span></a>
-        <a class="portfolio-link" href="/">Portfolio <span aria-hidden="true">↗</span></a>
+      <a class="blog-brand" href="/">Jason Shaw</a>
+      <nav aria-label="Site">
+        <a href="/projects" aria-current={section === 'projects' ? 'page' : undefined}>Projects</a>
+        <a href="/blog" aria-current={section === 'writing' ? 'page' : undefined}>Writing</a>
+        <a href="/rss.xml">RSS <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
     <footer class="blog-footer shell">
-      <div><a href="/">Jason Shaw</a><span>Software & systems. Notes along the way.</span></div>
-      <div><a href="/rss.xml">Follow via RSS <span aria-hidden="true">↗</span></a><a href="#main">Back to top ↑</a></div>
+      <p class="footnote-path">~/jason-shaw.com</p>
+      <p>An open-source personal website <a href="https://github.com/jasonshaw0/Personal-Site">Steal my code <span aria-hidden="true">↗</span></a></p>
     </footer>
   </body>
 </html>

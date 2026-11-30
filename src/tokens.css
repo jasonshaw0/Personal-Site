@@ -1,13 +1,20 @@
 :root {
   color-scheme: dark;
-  --bg: #111315;
-  --surface: #191c1f;
-  --text: #dbe0dd;
-  --muted: #a0a7a9;
-  --dim: #7f8a8e;
-  --line: #303538;
-  --accent: #bfd4cd;
-  --mono: 'IBM Plex Mono', monospace;
+  --bg: #111314;
+  --surface: #16191a;
+  --line: #2b3031;
+  --text: #e7e5df;
+  --text-secondary: #c4c7c2;
+  --muted: #9ea3a0;
+  --meta: #959b97;
+  --dim: #7f8582;
+  --lead-muted: #8e9c97;
+  --accent: #9dbfae;
+  --on-accent: #131617;
+  --radius: 6px;
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --display: 'Syne Variable', sans-serif;
   --desktop-content-width: 1200px;
   --desktop-inset: max(clamp(48px, 7vw, 112px), calc((100vw - var(--desktop-content-width)) / 2));

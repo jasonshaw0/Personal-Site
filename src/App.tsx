@@ -1,203 +1,184 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, CircleHelp, Github, Instagram, Linkedin, Mouse, Youtube } from 'lucide-react'
-import { AnimatePresence, motion, MotionConfig } from 'motion/react'
-import type { Variants } from 'motion/react'
-import { profile, disciplines } from './content'
-import { HeroComputer } from './components/HeroComputer'
-import { ProjectCarousel } from './components/ProjectCarousel'
+import { useCallback, useEffect, useState } from 'react'
+import type { MouseEvent } from 'react'
+import { about, backgroundAreas, featuredProjects, profile, teaching } from './content'
+import { posts, formatPostDate } from './posts'
+import { Section } from './components/Section'
+import { ProjectFigure } from './components/ProjectFigure'
 import { ContactForm } from './components/ContactForm'
-import { Wordmark } from './components/Wordmark'
-import { NavigationIntro, navigationTipKey, needsNavigationTip } from './components/NavigationIntro'
-import { usePageGestures } from './hooks/usePageGestures'
-import { useReducedMotionPreference } from './hooks/useReducedMotionPreference'
-import { PageThread } from './components/PageThread'
-import { MobileNavigation } from './components/MobileNavigation'
 
-const pages = [
-  { id: 'profile', name: 'Profile' },
-  { id: 'work', name: 'Work' },
-  { id: 'expertise', name: 'Expertise' },
+const sections = [
+  { id: 'projects', name: 'Projects' },
+  { id: 'background', name: 'Technical background' },
+  { id: 'writing', name: 'Writing' },
+  { id: 'about', name: 'About' },
   { id: 'contact', name: 'Contact' },
 ] as const
-type PageId = typeof pages[number]['id']
-const ease = [.22, 1, .36, 1] as const
+type SectionId = typeof sections[number]['id']
 
-function pageFromUrl(): PageId {
-  return pages.find(page => `#${page.id}` === window.location.hash)?.id ?? 'profile'
+const storageKey = 'collapsed-sections'
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`
+const summaries: Record<SectionId, string> = {
+  projects: plural(featuredProjects.length, 'featured project'),
+  background: `${plural(backgroundAreas.length, 'area')} and teaching`,
+  writing: plural(posts.length, 'post'),
+  about: 'Where I came from and what I like',
+  contact: 'A short form that goes to my inbox',
 }
 
-function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const reduced = useReducedMotionPreference()
-  const hidden = { opacity: 0, transition: { duration: reduced ? .1 : .18, x: { duration: reduced ? 0 : .18 } } }
-  return <motion.div className={className} variants={{
-    visible: { opacity: 1, x: 0, transition: { duration: reduced ? .15 : .62, delay: reduced ? 0 : .08 + delay, ease, x: { duration: reduced ? 0 : .62, delay: reduced ? 0 : .08 + delay, ease } } },
-    before: { ...hidden, x: reduced ? 0 : 8 },
-    after: { ...hidden, x: reduced ? 0 : -8 },
-  }}>{children}</motion.div>
+function readCollapsed(): SectionId[] {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
+    return Array.isArray(stored) ? stored.filter((id): id is SectionId => sections.some(section => section.id === id)) : []
+  } catch { return [] }
 }
 
-function Expertise() {
-  const [selected, setSelected] = useState(0)
-  const reduced = useReducedMotionPreference()
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const discipline = disciplines[selected]
-  const labels = ['Software', 'Electrical', 'Mechanical']
-
-  return <div className="expertise-detail">
-    <div className="skill-tabs" role="tablist" aria-label="Areas of expertise">{disciplines.map((item, index) => <button
-      key={item.number}
-      ref={element => { tabs.current[index] = element }}
-      id={`skill-tab-${index}`}
-      role="tab"
-      aria-selected={selected === index}
-      aria-controls="skill-panel"
-      tabIndex={selected === index ? 0 : -1}
-      onClick={() => setSelected(index)}
-      onKeyDown={event => {
-        const next = event.key === 'ArrowRight' ? (index + 1) % disciplines.length
-          : event.key === 'ArrowLeft' ? (index + disciplines.length - 1) % disciplines.length
-            : event.key === 'Home' ? 0 : event.key === 'End' ? disciplines.length - 1 : null
-        if (next === null) return
-        event.preventDefault()
-        setSelected(next)
-        tabs.current[next]?.focus()
-      }}
-    >{labels[index]}{selected === index && <motion.span className="skill-tab-line" layoutId="skill-tab-line" transition={{ duration: reduced ? 0 : .35, ease }} />}</button>)}</div>
-    <motion.div className="skill-panel" key={selected} id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${selected}`} tabIndex={0}
-      initial={{ opacity: 0, y: reduced ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? .1 : .35, ease }}>
-      <h2>{discipline.name}</h2><p>{discipline.description}</p>
-      <div className="skill-groups">{discipline.groups.map(group => <div key={group.label}><h3>{group.label}</h3><ul>{group.items.map(skill => <li key={skill}>{skill}</li>)}</ul></div>)}</div>
-    </motion.div>
-  </div>
+function useActiveSection() {
+  const [active, setActive] = useState<SectionId>('projects')
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      let current: SectionId = sections[0].id
+      for (const { id } of sections) {
+        const element = document.getElementById(id)
+        if (element && element.getBoundingClientRect().top <= window.innerHeight * .3) current = id
+      }
+      setActive(atBottom ? sections[sections.length - 1].id : current)
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
+  return active
 }
 
 export function App() {
-  const [active, setActive] = useState<PageId>(pageFromUrl)
-  const activeRef = useRef(active)
-  const mainRef = useRef<HTMLElement>(null)
-  const shouldFocus = useRef(false)
-  const [introOpen, setIntroOpen] = useState(needsNavigationTip)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const reduced = useReducedMotionPreference()
-  const current = pages.findIndex(page => page.id === active)
-  const previous = pages[current - 1]
-  const next = pages[(current + 1) % pages.length]
-
-  const dismissIntro = useCallback(() => {
-    try { localStorage.setItem(navigationTipKey, 'seen') } catch { /* Storage is optional. */ }
-    setIntroOpen(false)
-  }, [])
-
-  const navigate = useCallback((id: PageId, updateHistory = true) => {
-    setMenuOpen(false)
-    if (id === activeRef.current) return
-    if (mainRef.current?.contains(document.activeElement)) mainRef.current.focus({ preventScroll: true })
-    activeRef.current = id
-    shouldFocus.current = true
-    setActive(id)
-    if (updateHistory) window.history.pushState(null, '', `#${id}`)
-  }, [])
-
-  const stepPage = useCallback((direction: -1 | 1) => {
-    const index = pages.findIndex(item => item.id === activeRef.current)
-    const destination = pages[index + direction]
-    if (destination) navigate(destination.id)
-  }, [navigate])
-
-  usePageGestures(mainRef, stepPage, active, introOpen || menuOpen)
+  const [collapsed, setCollapsed] = useState<SectionId[]>(readCollapsed)
+  const active = useActiveSection()
 
   useEffect(() => {
-    const sync = () => navigate(pageFromUrl(), false)
-    window.addEventListener('popstate', sync)
-    window.addEventListener('hashchange', sync)
-    return () => {
-      window.removeEventListener('popstate', sync)
-      window.removeEventListener('hashchange', sync)
+    try { localStorage.setItem(storageKey, JSON.stringify(collapsed)) } catch { /* Storage is optional. */ }
+  }, [collapsed])
+
+  const setOpen = useCallback((id: SectionId, open: boolean) => {
+    setCollapsed(current => open ? current.filter(item => item !== id) : current.includes(id) ? current : [...current, id])
+  }, [])
+
+  // A link to a collapsed section opens it first.
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.slice(1)
+      if (sections.some(section => section.id === id)) setOpen(id as SectionId, true)
     }
-  }, [navigate])
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [setOpen])
 
-  useEffect(() => {
-    document.title = active === 'profile' ? 'Jason Shaw — Software & Systems' : `${pages[current].name} — Jason Shaw`
-  }, [active, current])
-
-  const exitTransition = {
-    duration: reduced ? .1 : .24, ease: [.4, 0, .6, 1] as const,
-    x: { duration: reduced ? 0 : .24 }, scale: { duration: reduced ? 0 : .24 }, filter: { duration: reduced ? 0 : .24 }
-  }
-  const pageVariants: Variants = {
-    visible: {
-      opacity: 1, x: 0, scale: 1, filter: 'blur(0px)', visibility: 'visible', transition: {
-        duration: reduced ? .15 : .68, delay: reduced ? 0 : .08, ease,
-        opacity: { duration: reduced ? .15 : .38, delay: reduced ? 0 : .08 },
-        x: { duration: reduced ? 0 : .68, delay: reduced ? 0 : .08, ease },
-        scale: { duration: reduced ? 0 : .68, delay: reduced ? 0 : .08, ease },
-        filter: { duration: reduced ? 0 : .48, delay: reduced ? 0 : .08, ease },
-      }
-    },
-    before: { opacity: 0, x: reduced ? 0 : 36, scale: reduced ? 1 : .994, filter: reduced ? 'blur(0px)' : 'blur(3px)', transition: exitTransition, transitionEnd: { visibility: 'hidden' } },
-    after: { opacity: 0, x: reduced ? 0 : -36, scale: reduced ? 1 : .994, filter: reduced ? 'blur(0px)' : 'blur(3px)', transition: exitTransition, transitionEnd: { visibility: 'hidden' } },
+  function jump(event: MouseEvent<HTMLAnchorElement>, id: SectionId) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    setOpen(id, true)
+    history.replaceState(null, '', `#${id}`)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+      document.querySelector<HTMLButtonElement>(`#${id} .section-toggle`)?.focus({ preventScroll: true })
+    })
   }
 
-  function page(id: PageId, className: string, children: ReactNode) {
-    const index = pages.findIndex(item => item.id === id)
-    const visible = id === active
-    return <motion.section key={id} id={`page-${id}`} className={`page ${className}`} aria-labelledby={`${id}-title`}
-      aria-hidden={!visible} inert={!visible} initial={false} animate={visible ? 'visible' : index < current ? 'before' : 'after'}
-      variants={pageVariants} style={{ pointerEvents: visible ? 'auto' : 'none' }}
-      onAnimationComplete={() => {
-        if (visible && shouldFocus.current) {
-          mainRef.current?.focus({ preventScroll: true })
-          shouldFocus.current = false
-        }
-      }}>
-      {children}
-    </motion.section>
-  }
+  const section = (id: SectionId) => ({
+    id, title: sections.find(item => item.id === id)!.name, summary: summaries[id],
+    open: !collapsed.includes(id), onToggle: () => setOpen(id, collapsed.includes(id)),
+  })
 
-  return <MotionConfig reducedMotion="user">
-    <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); mainRef.current?.focus({ preventScroll: true }) }}>Skip to content</a>
-    <header className="site-header">
-      <button className="small-wordmark" title="Profile" onClick={() => navigate('profile')}><Wordmark /></button>
-      <nav className="main-nav" aria-label="Main navigation">{pages.map(item => <button key={item.id} aria-current={active === item.id ? 'page' : undefined} onClick={() => navigate(item.id)}>{item.name}{active === item.id && <motion.span className="nav-active" layoutId="active-page" transition={{ duration: reduced ? 0 : .4, ease }} />}</button>)}</nav>
-      <div className="header-links"><a className="header-github" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /><span>GitHub</span><ArrowUpRight size={13} /></a><a className="header-writing" href="/blog">Writing <span aria-hidden="true">↗</span></a></div>
+  return <div className="site">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="sidebar">
+      <h1 className="name">Jason Shaw</h1>
+      <p className="lead"><span>I’m a software developer with a background in electrical engineering and hardware.</span> From firmware to frontend, you’ll find my code running at every layer of the stack.</p>
+      <nav className="page-nav" aria-label="On this page">
+        <ul>{sections.map(item => <li key={item.id}>
+          <a href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined} onClick={event => jump(event, item.id)}>
+            <span className="marker" aria-hidden="true" />{item.name}
+          </a>
+        </li>)}</ul>
+      </nav>
+      <div className="elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/rss.xml">RSS <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
     </header>
-    <MobileNavigation pages={pages} active={active} open={menuOpen} onOpenChange={setMenuOpen} onNavigate={navigate} onHelp={() => setIntroOpen(true)} />
 
-    <main id="main" ref={mainRef} className="page-stage" tabIndex={-1} aria-label={pages[current].name}>
-      {page('profile', 'hero', <>
-        <Reveal className="hero-signature" delay={.1}><h1 id="profile-title" className="display-name"><Wordmark /></h1></Reveal>
-        <div className="hero-main">
-          <Reveal className="hero-intro"><span className="eyebrow">SOFTWARE & SYSTEMS</span><h2>Software first.<br /><span>The whole system<br className="desktop-break" /> in view.</span></h2><p>I like building things, usually software, sometimes hardware, and often something in between. My projects range from web applications and developer tools to automation and embedded systems, drawing on a broader interest in engineering and design.</p><div className="hero-actions"><a className="metal-button" href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={15} /></a><button className="quiet-link" onClick={() => navigate('contact')}>Get in touch <ArrowUpRight size={15} /></button></div></Reveal>
-          <Reveal className="hero-art" delay={.08}><HeroComputer active={active === 'profile'} /></Reveal>
+    <main id="main" className="main" tabIndex={-1}>
+      <Section {...section('projects')} title="Featured Projects" action={<a className="head-link" href="/projects">All projects <span aria-hidden="true">→</span></a>}>
+        <div className="project-grid">{featuredProjects.map((project, index) => <article className="project" key={project.title}>
+          <ProjectFigure project={project} eager={index < 2} />
+          <h3>{project.title}</h3>
+          <p className="project-description">{project.before && <span className="strong">{project.before}</span>}<em>{project.lead}</em>{project.after}</p>
+          <p className="data">{project.meta.join(' · ')}</p>
+          <ul className="links" aria-label={`${project.title} links`}>{project.links.map(link => <li key={link.href}>
+            <a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>
+          </li>)}</ul>
+        </article>)}</div>
+      </Section>
+
+      <Section {...section('background')}>
+        {backgroundAreas.map(area => <div className="area" key={area.title}>
+          <div className="area-summary"><h3>{area.title}</h3><p>{area.summary}</p></div>
+          <div className="area-body">
+            <ul className="capabilities">{area.capabilities.map(capability => <li key={capability.name}>
+              <span className="capability">{capability.name}</span>{capability.evidence && <span className="evidence">{capability.evidence}</span>}
+            </li>)}</ul>
+            {(area.notes || area.learning) && <div className="area-notes">
+              {area.notes?.map(note => <p key={note}>{note}</p>)}
+              {area.learning && <p className="learning">{area.learning}</p>}
+            </div>}
+          </div>
+        </div>)}
+        <div className="area teaching">
+          <div className="area-summary"><h3>Teaching</h3><p>{teaching.place}</p><p className="data">{teaching.duration}</p></div>
+          <div className="area-body">
+            <p className="role">{teaching.role}</p>
+            <p className="teaching-text">{teaching.description}</p>
+            <a className="accent-link" href={teaching.link.href}>{teaching.link.label} <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </>)}
+      </Section>
 
-      {page('work', 'work-page', <>
-        <Reveal className="page-heading"><div><span className="eyebrow">PROJECTS</span><h1 id="work-title">Selected work.</h1></div></Reveal>
-        <Reveal className="work-content" delay={.07}><ProjectCarousel /></Reveal>
-      </>)}
+      <Section {...section('writing')} action={<a className="head-link" href="/blog">All writing <span aria-hidden="true">→</span></a>}>
+        <ul className="writing-list">{posts.map(post => <li className="writing-row" key={post.href}>
+          <time className="data" dateTime={post.date.toISOString().slice(0, 10)}>{formatPostDate(post.date)}</time>
+          <div><h3><a href={post.href}>{post.title}</a></h3><p>{post.description}</p></div>
+        </li>)}</ul>
+      </Section>
 
-      {page('expertise', 'expertise-page', <>
-        <Reveal className="page-heading"><div><span className="eyebrow">EXPERTISE</span><h1 id="expertise-title">Software & beyond.</h1></div></Reveal>
-        <div className="expertise-layout">
-          <Reveal className="expertise-sidebar" delay={.06}><p>My interest in software grew through electronics and engineering projects. As a Project Support TA at USF, I helped students with Arduino programming, electronics, CAD, and prototyping in labs and office hours.</p><div className="education-note"><span className="eyebrow">EDUCATION</span><h2>University of South Florida</h2><p>Electrical Engineering studies, including Calculus, Differential Equations, Programming, and engineering courses.</p></div></Reveal>
-          <Reveal className="expertise-tabs-wrap" delay={.1}><Expertise /></Reveal>
+      <Section {...section('about')}>
+        <div className="about">{about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      </Section>
+
+      <Section {...section('contact')}>
+        <div className="contact">
+          <p id="contact-intro" className="contact-intro">Questions about a project, a role, or something you’re building are welcome.</p>
+          <ContactForm />
         </div>
-      </>)}
+      </Section>
 
-      {page('contact', 'contact-page', <div className="contact-layout">
-        <Reveal className="contact-intro"><span className="eyebrow">CONTACT</span><h1 id="contact-title">Talk code.<br /><em>Talk shop.</em></h1><p>I’m interested in software development and related technical opportunities. Get in touch about a role, a collaboration, or a project you’re working on.</p><div className="contact-socials"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /><span>GitHub</span></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /><span>LinkedIn</span></a><a href={profile.youtube} target="_blank" rel="noreferrer" aria-label="Jason Shaw on YouTube"><Youtube size={17} /></a><a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Jason Shaw on Instagram"><Instagram size={16} /></a></div></Reveal>
-        <Reveal className="form-panel" delay={.08}><ContactForm /></Reveal>
-      </div>)}
+      <footer className="footnote">
+        <p className="footnote-path">~/jason-shaw.com</p>
+        <p className="footnote-note">An open-source personal website <a href={profile.siteSource}>Steal my code <span aria-hidden="true">↗</span></a></p>
+      </footer>
     </main>
-
-    <nav className="page-controls" aria-label="Page navigation">
-      <PageThread index={current} reduced={reduced} />
-      <button className="page-button previous-page" disabled={!previous} aria-label={`Previous page: ${previous?.name ?? 'Profile'}`} onClick={() => previous && navigate(previous.id)}><ArrowLeft size={14} /><span>{previous?.name ?? 'Profile'}</span></button>
-      <div className="page-navigation-center"><button className="navigation-help" onClick={() => setIntroOpen(true)} aria-label="Scroll to explore. Navigation help"><Mouse size={12} className="scroll-mouse" /><span>Scroll</span><CircleHelp size={12} className="mobile-help-icon" /></button><span className="page-counter" aria-live="polite" aria-atomic="true"><span className="sr-only">{pages[current].name}, page </span>{String(current + 1).padStart(2, '0')}<span className="page-total"><span aria-hidden="true"> / </span><span className="sr-only"> of </span>04</span></span></div>
-      <button className="page-button next-page" aria-label={`${current === pages.length - 1 ? 'Back to start' : 'Next page'}: ${next.name}`} onClick={() => navigate(next.id)}><span>{next.name}</span><ArrowRight size={14} /></button>
-    </nav>
-    <AnimatePresence onExitComplete={() => mainRef.current?.focus({ preventScroll: true })}>{introOpen && <NavigationIntro onDismiss={dismissIntro} />}</AnimatePresence>
-  </MotionConfig>
+  </div>
 }

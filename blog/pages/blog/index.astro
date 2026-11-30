@@ -3,7 +3,6 @@ import BlogLayout from '../../layouts/BlogLayout.astro'
 import PostCard from '../../components/PostCard.astro'
 import { publishedPosts } from '../../lib/posts'
 const posts = await publishedPosts()
-const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort()
 const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))]
 ---
 <BlogLayout title="Writing" description="Notes on software, engineering, and things I’m working on. Writing by Jason Shaw." index>
@@ -14,12 +13,7 @@ const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))]
   </header>
   <section class="archive" id="archive" aria-label="Posts">
     {posts.length > 0 ? <>
-      <div class="archive-tools" data-filters hidden>
-        <div class="tag-filters" role="group" aria-label="Filter articles by tag"><button type="button" data-tag="" aria-pressed="true">All posts</button>{tags.map(tag => <button type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}</div>
-        <p id="filter-status" role="status" aria-live="polite">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
-      </div>
-      <div data-archive>{years.map(year => <section class="archive-year" data-year aria-labelledby={`year-${year}`}><h2 class="year-label" id={`year-${year}`}>{year}</h2><ul class="post-list" role="list" aria-labelledby={`year-${year}`}>{posts.filter(post => post.data.date.getUTCFullYear() === year).map(post => <li data-entry data-tags={JSON.stringify(post.data.tags)}><PostCard post={post} compact /></li>)}</ul></section>)}</div>
-      <div class="filter-empty" data-filter-empty hidden><p>No articles with this tag yet.</p><a href="/blog#archive">View all writing ↗</a></div>
+      <div data-archive>{years.map(year => <section class="archive-year" data-year aria-labelledby={`year-${year}`}><h2 class="year-label" id={`year-${year}`}>{year}</h2><ul class="post-list" role="list" aria-labelledby={`year-${year}`}>{posts.filter(post => post.data.date.getUTCFullYear() === year).map(post => <li data-entry><PostCard post={post} compact /></li>)}</ul></section>)}</div>
     </> : <div class="empty-state">
       <p>No posts yet.</p>
     </div>}
@@ -30,14 +24,9 @@ const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))]
   :global(.blog-index .shell) { width: min(960px, calc(100% - 80px)); }
   :global(.blog-index .blog-header) { min-height: 80px; }
   .writing-index { min-height: 60vh; padding-bottom: 48px; }
-  .writing-intro { padding: 42px 0 28px; }
+  .writing-intro { padding: 42px 0 28px; border-bottom: 1px solid var(--line); }
   .writing-intro h1 { font-size: 34px; font-weight: 500; line-height: 1.3; letter-spacing: -.035em; }
   .writing-intro p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.7; }
-  .archive-tools { padding: 0 0 18px; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
-  .tag-filters { gap: 4px 16px; }
-  .tag-filters button { border: 0; border-radius: 0; padding: 8px 0; min-height: 36px; font-size: 12px; }
-  .tag-filters button[aria-pressed='true'] { background: none; color: var(--text); text-decoration: underline; text-underline-offset: 7px; }
-  #filter-status { padding: 0; font: 12px/1.7 'Instrument Sans Variable', sans-serif; color: var(--muted); }
   .archive-year { display: block; margin-top: 26px; }
   .year-label { padding: 0 0 8px; color: var(--muted); font: 500 13px/1.7 'Instrument Sans Variable', sans-serif; }
   .post-list { list-style: none; padding: 0; margin: 0; }
@@ -50,8 +39,6 @@ const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))]
   .writing-index :global(.post-meta) { gap: 8px 18px; }
   .writing-index :global(.post-meta ul) { color: var(--muted); }
   .empty-state { display: block; padding: 28px 0; border-top: 1px solid var(--line); }
-  .filter-empty { padding: 32px 0; }
-  @media (max-width: 800px) { .archive-tools { flex-direction: row; flex-wrap: wrap; } }
   @media (min-width: 901px) {
     :global(.blog-index .shell) { width: min(880px, calc(100% - 2 * var(--desktop-inset))); }
     .writing-index :global(.post-card) { grid-template-columns: 100px minmax(0, 1fr); gap: 22px; }
@@ -63,38 +50,7 @@ const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))]
     .writing-intro { padding: 30px 0 24px; }
     .writing-intro h1 { font-size: 30px; }
     .writing-intro p { font-size: 14px; }
-    .archive-tools { align-items: start; }
     .writing-index :global(.post-card) { grid-template-columns: 1fr; gap: 7px; padding: 18px 0; }
     .writing-index :global(.post-summary h3) { font-size: 19px; }
   }
 </style>
-<script>
-  const filters = document.querySelector<HTMLElement>('[data-filters]')
-  if (filters) {
-    const entries = [...document.querySelectorAll<HTMLElement>('[data-entry]')]
-    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('button[data-tag]')]
-    const update = () => {
-      const tag = new URL(location.href).searchParams.get('tag') ?? ''
-      let count = 0
-      entries.forEach(entry => {
-        entry.hidden = Boolean(tag && !JSON.parse(entry.dataset.tags ?? '[]').includes(tag))
-        if (!entry.hidden) count++
-      })
-      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === tag)))
-      document.querySelectorAll<HTMLElement>('[data-year]').forEach(year => { year.hidden = ![...year.querySelectorAll<HTMLElement>('[data-entry]')].some(entry => !entry.hidden) })
-      const status = document.querySelector('#filter-status')!
-      status.textContent = `${count} ${count === 1 ? 'post' : 'posts'}${tag ? ` tagged “${tag}”` : ''}`
-      document.querySelector<HTMLElement>('[data-filter-empty]')!.hidden = count > 0
-    }
-    filters.hidden = false
-    buttons.forEach(button => button.addEventListener('click', () => {
-      const url = new URL(location.href)
-      if (button.dataset.tag) url.searchParams.set('tag', button.dataset.tag)
-      else url.searchParams.delete('tag')
-      history.pushState(null, '', url)
-      update()
-    }))
-    window.addEventListener('popstate', update)
-    update()
-  }
-</script>

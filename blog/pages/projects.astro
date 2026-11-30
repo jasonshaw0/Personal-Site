@@ -1,0 +1,47 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro'
+import { projects } from '../../src/content'
+---
+<BlogLayout title="Projects" description="Every project by Jason Shaw: developer tools, web applications, Rust libraries, a chess engine, and hardware tools." section="projects" index>
+  <div class="projects-page">
+    <header class="projects-intro">
+      <h1>All projects</h1>
+      <p>Newest first. The <a href="/#projects">homepage</a> features four of them with screenshots.</p>
+      <p class="github-note">This isn’t everything. Plenty of what I write never makes it onto this list, so for the full picture, see <a href="https://github.com/jasonshaw0">my GitHub</a>.</p>
+    </header>
+    <ul class="project-list" role="list">
+      {projects.map(project => <li class="project-row">
+        <p class="project-category">{project.category}</p>
+        <div>
+          <h2>{project.title}</h2>
+          <p class="project-text">{project.description}</p>
+          <p class="project-tags">{project.tags.join(' · ')}</p>
+          <ul class="project-links" role="list" aria-label={`${project.title} links`}>{project.links.map(link => <li><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
+        </div>
+      </li>)}
+    </ul>
+  </div>
+</BlogLayout>
+<style>
+  :global(.blog-index .shell) { width: min(880px, calc(100% - 40px)); }
+  .projects-page { min-height: 60vh; padding-bottom: 56px; }
+  .projects-intro { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+  .projects-intro h1 { font-size: 30px; line-height: 36px; letter-spacing: -.01em; }
+  .projects-intro p { margin-top: 10px; color: var(--text-secondary); font: 17px/26px var(--serif); }
+  .projects-intro a { color: var(--accent); }
+  .projects-intro a:hover { text-decoration: underline; }
+  .projects-intro .github-note { margin-top: 16px; padding: 12px 16px; border-left: 2px solid var(--accent); background: var(--surface); font: 14px/22px var(--sans); color: var(--text-secondary); }
+  .project-list { list-style: none; padding: 0; margin: 0; }
+  .project-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 24px 0 28px; border-bottom: 1px solid var(--line); }
+  .project-category { padding-top: 6px; font: 12px/18px var(--mono); color: var(--meta); }
+  .project-row h2 { font: 500 21px/28px var(--serif); letter-spacing: -.005em; color: var(--text); }
+  .project-text { max-width: 620px; margin: 6px 0 10px; font: 17px/26px var(--serif); color: var(--text-secondary); text-wrap: pretty; }
+  .project-tags { font: 12px/18px var(--mono); color: var(--meta); }
+  .project-links { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .project-links a { font-size: 13px; line-height: 22px; color: var(--accent); }
+  .project-links a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .project-row { grid-template-columns: 1fr; gap: 4px; }
+    .project-category { padding-top: 0; }
+  }
+</style>

@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowUpRight, Check, LoaderCircle, RotateCcw } from 'lucide-react'
 import { profile } from '../content'
+import send from '../assets/send.svg'
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
   const firstField = useRef<HTMLInputElement>(null)
+  const anotherButton = useRef<HTMLButtonElement>(null)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -25,23 +26,36 @@ export function ContactForm() {
       const result: unknown = await response.json().catch(() => null)
       if (!response.ok || !result || typeof result !== 'object' || !('ok' in result) || result.ok !== true) {
         const detail = result && typeof result === 'object' && 'error' in result && typeof result.error === 'string' ? result.error : ''
-        throw new Error(detail || 'Your message could not be sent. Please try again, or contact me through LinkedIn.')
+        throw new Error(detail || 'Your message wasn’t sent. Please try again, or reach me on LinkedIn.')
       }
-      setStatus('success')
       form.reset()
+      setStatus('success')
+      requestAnimationFrame(() => anotherButton.current?.focus())
     } catch (err) {
       setStatus('error')
-      setError(err instanceof Error && err.name !== 'TimeoutError' && err.name !== 'TypeError' ? err.message : 'The connection was interrupted. Please try again, or contact me through LinkedIn.')
+      setError(err instanceof Error && err.name !== 'TimeoutError' && err.name !== 'TypeError' ? err.message : 'The connection dropped before your message was sent. Please try again, or reach me on LinkedIn.')
     }
   }
 
-  if (status === 'success') return <div className="contact-success" role="status"><span className="success-icon"><Check size={28}/></span><h2>Message sent.</h2><p>Thanks for reaching out. I’ll get back to you soon.</p><button className="text-button" onClick={() => { setStatus('idle'); requestAnimationFrame(() => firstField.current?.focus()) }}>Write another message <RotateCcw size={15}/></button></div>
+  if (status === 'success') return <div className="contact-success" role="status">
+    <p>Thanks, your message is in my inbox. I’ll get back to you soon.</p>
+    <button ref={anotherButton} type="button" className="text-link" onClick={() => { setStatus('idle'); requestAnimationFrame(() => firstField.current?.focus()) }}>Write another message</button>
+  </div>
 
-  return <form className="contact-form" onSubmit={submit} action={profile.contactEndpoint} method="POST" aria-label="Contact Jason Shaw">
-    <div className="form-trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabIndex={-1} autoComplete="off"/></label></div>
-    <div className="form-pair"><label><span>Your name <b>*</b></span><input ref={firstField} name="name" autoComplete="name" placeholder="Alex Morgan" required maxLength={120} disabled={status === 'sending'}/></label><label><span>Email address <b>*</b></span><input name="email" type="email" autoComplete="email" placeholder="alex@company.com" required maxLength={254} disabled={status === 'sending'}/></label></div>
-    <label><span>What’s on your mind? <b>*</b></span><textarea name="message" placeholder="A project, a question, an interesting problem…" rows={3} required maxLength={8000} disabled={status === 'sending'}/></label>
-    <div className="form-bottom"><span className="form-note">Direct to my inbox.</span><button className="metal-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? <>Sending <LoaderCircle className="spinner" size={17}/></> : <>Send message <ArrowUpRight size={18}/></>}</button></div>
-    {status === 'error' && <p className="form-error" role="alert">{error} <a href={profile.linkedin} target="_blank" rel="noreferrer">Open LinkedIn <ArrowUpRight size={13}/></a></p>}
+  const sending = status === 'sending'
+  return <form className="contact-form" onSubmit={submit} action={profile.contactEndpoint} method="POST" aria-describedby="contact-intro">
+    <div className="form-trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
+    <div className="form-row">
+      <label className="field"><span>Name</span><input ref={firstField} name="name" autoComplete="name" required maxLength={120} disabled={sending} /></label>
+      <label className="field"><span>Your Email</span><input name="email" type="email" autoComplete="email" required maxLength={254} disabled={sending} /></label>
+    </div>
+    <label className="field"><span>Message</span><textarea name="message" rows={5} required maxLength={8000} disabled={sending} /></label>
+    <div className="form-actions">
+      <button className="send-button" type="submit" disabled={sending} aria-label={sending ? 'Sending' : 'Send to my inbox'}>
+        <img src={send} width={24} height={24} alt="" />
+        <span>{sending ? 'sending…' : 'to my inbox'}</span>
+      </button>
+    </div>
+    {status === 'error' && <p className="form-error" role="alert">{error} <a href={profile.linkedin}>Open LinkedIn ↗</a></p>}
   </form>
 }
