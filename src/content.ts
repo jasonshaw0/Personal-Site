@@ -116,7 +116,7 @@ export const backgroundAreas: BackgroundArea[] = [
       { name: 'Motor control and serial communication', evidence: 'Drivester' },
       { name: 'Circuit design and debugging', evidence: 'breadboard to PCB' },
       { name: 'Parametric CAD and geometry checks', evidence: 'CAD Harness' },
-      { name: '3D printer maintenance and calibration', evidence: '15+ at USF' },
+      { name: '3D printer assembly and calibration', evidence: 'Prusa MK4S kit build, 15+ at USF' },
     ],
     stack: [
       { label: 'Platforms', items: ['Arduino', 'ESP32', 'STM32'] },
