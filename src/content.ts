@@ -87,64 +87,40 @@ export type BackgroundArea = {
   title: string
   summary: string
   capabilities: Capability[]
-  notes?: string[]
-  learning?: string
+  stack: { label: string; items: string[] }[]
+  learning?: string[]
 }
 
 export const backgroundAreas: BackgroundArea[] = [
   {
-    title: 'Software development', summary: 'Native, systems and web software, and the tooling around it.',
+    title: 'Software', summary: 'Systems, web and math-heavy software, and the tooling around it.',
     capabilities: [
-      { name: 'Systems programming and native applications', evidence: 'spanwatch, Crustacean, Vellum' },
+      { name: 'Systems programming', evidence: 'Spanwatch, Crustacean' },
       { name: 'Web applications', evidence: 'TeXType, Component Studio, Crossplay Solver' },
-      { name: 'Developer tooling', evidence: 'CAD Harness, Component Studio' },
+      { name: 'Developer tools and MCP integrations', evidence: 'CAD Harness, Component Studio' },
       { name: 'Algorithms and data structures', evidence: 'interval trees, tries, game-tree search' },
-      { name: 'API design and integration', evidence: 'MCP server, too many APIs to list' },
-      { name: 'Automated testing and benchmarking', evidence: 'Vitest, proptest, Criterion' },
-      { name: 'Architecture and technical documentation', evidence: 'spanwatch docs, course guides' },
+      { name: 'Mathematical typesetting', evidence: 'TeXType' },
+      { name: 'Testing and benchmarking', evidence: 'property tests, brute-force oracles' },
     ],
-    notes: [
-      'Languages: Python, JavaScript / TypeScript, C / C++, Rust, HTML / CSS.',
-      'Markup & data: LaTeX, Markdown, JSON, YAML, TOML, XML, SVG.',
+    stack: [
+      { label: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Rust', 'C / C++', 'LaTeX'] },
+      { label: 'Tooling', items: ['Git', 'Linux', 'GitHub Actions', 'Cloudflare Workers'] },
+      { label: 'Testing', items: ['Vitest', 'proptest', 'Criterion'] },
     ],
-    learning: 'Learning: SQL',
+    learning: ['SQL', 'numerical methods', 'symbolic computation'],
   },
   {
-    title: 'Mathematical and computational software', summary: 'Software where the geometry or the notation is the hard part.',
+    title: 'Hardware and fabrication', summary: 'Firmware, circuits and the parts that hold them.',
     capabilities: [
-      { name: 'Computational geometry', evidence: 'CAD Harness' },
-      { name: 'Mathematical typesetting', evidence: 'TeXType, TheoremBank' },
-      { name: 'Technical visualization', evidence: 'Transformer Architecture Lab' },
-    ],
-    learning: 'Still learning: Numerical methods, symbolic computation',
-  },
-  {
-    title: 'Electrical engineering and embedded systems', summary: 'Firmware and the circuits it runs on.',
-    capabilities: [
-      { name: 'Microcontrollers and embedded C / C++', evidence: 'Arduino, ESP32, STM32' },
+      { name: 'Embedded firmware', evidence: 'Drivester, USF lab' },
       { name: 'Motor control and serial communication', evidence: 'Drivester' },
-      { name: 'Digital electronics and circuit design', evidence: 'breadboard to soldered boards' },
-      { name: 'Hardware prototyping and troubleshooting', evidence: 'USF lab, custom printer' },
+      { name: 'Circuit design and debugging', evidence: 'breadboard to PCB' },
+      { name: 'Parametric CAD and geometry checks', evidence: 'CAD Harness' },
+      { name: '3D printer maintenance and calibration', evidence: '15+ at USF' },
     ],
-  },
-  {
-    title: 'CAD and fabrication', summary: 'Parametric models and the machines that make them.',
-    capabilities: [
-      { name: 'Parametric modeling', evidence: 'SolidWorks, Fusion 360, build123d' },
-      { name: 'Mechanical prototyping' },
-      { name: 'Additive manufacturing', evidence: 'custom printer' },
-      { name: 'Printer assembly, maintenance and calibration', evidence: '15+ Flashforge Adventurer 5M at USF' },
-      { name: 'Electronic design automation', evidence: 'KiCad' },
-    ],
-  },
-  {
-    title: 'Infrastructure and tooling', summary: 'What keeps projects building and deployed.',
-    capabilities: [
-      { name: 'Git and Linux' },
-      { name: 'CI/CD', evidence: 'GitHub Actions' },
-      { name: 'Cloud deployment', evidence: 'Cloudflare Workers, GitHub Pages' },
-      { name: 'Virtualization' },
-      { name: 'LLM APIs and MCP tooling', evidence: 'CAD Harness' },
+    stack: [
+      { label: 'Platforms', items: ['Arduino', 'ESP32', 'STM32'] },
+      { label: 'CAD', items: ['SolidWorks', 'Fusion 360', 'build123d'] },
     ],
   },
 ]
@@ -153,7 +129,7 @@ export const teaching = {
   place: 'University of South Florida',
   duration: 'Two semesters',
   role: 'Project Support Teaching Assistant, Foundations of Engineering Lab (EGN 3000L)',
-  description: 'I supported more than 600 first-year engineering students across two semesters: CAD, rapid prototyping, Arduino programming, electronics, and plenty of troubleshooting when a build wouldn’t work. I also contributed to the course’s instructional guides and kept the lab’s fleet of 3D printers running.',
+  description: 'I supported more than 600 first-year engineering students: CAD, rapid prototyping, Arduino programming, electronics, and plenty of troubleshooting when a build wouldn’t work. I also contributed to the course’s instructional guides and kept the lab’s fleet of 3D printers running.',
   link: { label: 'Foundations Resource Hub', href: 'https://github.com/trevorflahardy/The-Foundations-Resource-Hub' },
 }
 

@@ -27,7 +27,7 @@ const storageKey = 'collapsed-sections'
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`
 const summaries: Record<SectionId, string> = {
   projects: plural(featuredProjects.length, 'featured project'),
-  background: `${plural(backgroundAreas.length, 'area')} and teaching`,
+  background: 'Software, hardware and teaching',
   writing: plural(posts.length, 'post'),
   about: 'Where I came from and what I like',
   contact: 'A short form that goes to my inbox',
@@ -145,10 +145,10 @@ export function App() {
             <ul className="capabilities">{area.capabilities.map(capability => <li key={capability.name}>
               <span className="capability">{capability.name}</span>{capability.evidence && <span className="evidence">{capability.evidence}</span>}
             </li>)}</ul>
-            {(area.notes || area.learning) && <div className="area-notes">
-              {area.notes?.map(note => <p key={note}>{note}</p>)}
-              {area.learning && <p className="learning">{area.learning}</p>}
-            </div>}
+            <dl className="stack">{area.stack.map(line => <div key={line.label}>
+              <dt>{line.label}</dt><dd>{line.items.map(item => item.replaceAll(' ', '\u00a0')).join('\u00a0· ')}</dd>
+            </div>)}</dl>
+            {area.learning && <p className="learning">Learning: {area.learning.join(', ')}</p>}
           </div>
         </div>)}
         <div className="area teaching">

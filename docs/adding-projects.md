@@ -53,8 +53,17 @@ Figures are 384 × 248 (`.project-figure`):
 
 ## 4. Technical background
 
-If the project is evidence for a capability, add its name to the matching
-`evidence` string in `backgroundAreas`.
+Capability rows in `backgroundAreas` say what Jason can do; `evidence` names
+something a visitor can check.
+
+- If the project is evidence for a capability, add its title, as written in
+  `projects`, to the matching `evidence` string. Only cite projects that are in
+  `projects`.
+- Cite each project at most twice across the whole section.
+- Other evidence is a technique visible in those projects (`interval trees`) or
+  a concrete fact (`15+ at USF`).
+- New languages and tools go in a `stack` line, not in `evidence`.
+- Add a row only for a capability with evidence that no existing row covers.
 
 ## 5. Verify
 

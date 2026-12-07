@@ -81,14 +81,17 @@ main:focus { outline: none; }
 .area { display: flex; gap: 24px; padding: 24px 0 28px; border-bottom: 1px solid var(--line); }
 .area-summary { flex: 0 0 240px; display: flex; flex-direction: column; gap: 6px; }
 .area-summary h3 { font: 500 21px/28px var(--serif); letter-spacing: -.005em; color: var(--text); text-wrap: balance; }
-.area-summary p:not(.data) { color: var(--text-secondary); }
+.area-summary p:not(.data) { color: var(--text-secondary); text-wrap: pretty; }
 .area-body { flex: 1; min-width: 0; }
 .capabilities { display: flex; flex-direction: column; gap: 2px; }
 .capabilities li { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; }
 .capability { flex-shrink: 0; font-size: 13px; line-height: 22px; color: var(--text); }
 .evidence { color: var(--meta); }
-.area-notes { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; color: var(--text-secondary); }
-.area-notes .learning { color: var(--dim); }
+.stack { display: flex; flex-direction: column; gap: 2px; margin: 0; padding-top: 12px; font: 12px/20px var(--mono); }
+.stack div { display: flex; }
+.stack dt { flex: 0 0 76px; color: var(--meta); }
+.stack dd { min-width: 0; margin: 0; color: var(--text-secondary); }
+.learning { padding-top: 10px; color: var(--dim); text-wrap: pretty; }
 .teaching { padding: 28px 0 32px; }
 .teaching .area-body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .role { font-size: 13px; line-height: 22px; font-weight: 500; color: var(--text); }
