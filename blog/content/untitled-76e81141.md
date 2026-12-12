@@ -2,7 +2,7 @@
 title: Against the TRACE Act
 description: Why ID checks for downloading model weights are bad policy and
   worse engineering
-slug: untitled-76e81141
+slug: against-the-trace-act
 date: 2026-12-12
 tags:
   - policy
