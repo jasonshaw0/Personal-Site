@@ -22,8 +22,8 @@ export function Section({ id, title, summary, open, onToggle, action, children }
         </button>
       </h2>
       {action}
+      {!open && <p className="section-summary">{summary}</p>}
     </div>
-    {!open && <p className="section-summary">{summary}</p>}
     <div className="section-body" id={`${id}-body`} inert={!open}>
       <div className="section-inner">{children}</div>
     </div>
