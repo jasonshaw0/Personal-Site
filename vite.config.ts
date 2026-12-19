@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { posts } from './scripts/vite-posts'
+import { siteCommit } from './scripts/site-commit.mjs'
 
 export default defineConfig({
   plugins: [react(), posts()],
   build: { target: 'es2022' },
+  define: { __SITE_COMMIT__: JSON.stringify(siteCommit()) },
   server: {
     proxy: {
       '/api/contact': { target: 'https://contact.jason-shaw.com', changeOrigin: true },

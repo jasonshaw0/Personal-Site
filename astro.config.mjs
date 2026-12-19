@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx'
 import { unified } from '@astrojs/markdown-remark'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
+import { siteCommit } from './scripts/site-commit.mjs'
 
 export default defineConfig({
   site: 'https://www.jason-shaw.com',
@@ -22,5 +23,5 @@ export default defineConfig({
   },
   server: { host: '127.0.0.1', port: 4321 },
   devToolbar: { enabled: false },
-  vite: { cacheDir: './node_modules/.vite-blog' },
+  vite: { cacheDir: './node_modules/.vite-blog', define: { __SITE_COMMIT__: JSON.stringify(siteCommit()) } },
 })

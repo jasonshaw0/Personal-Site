@@ -341,11 +341,22 @@ export function App() {
           <nav className="footnote-elsewhere" aria-label="Elsewhere">
             <ElsewhereLinks />
           </nav>
-          <p className="footnote-path">~/jason-shaw.com</p>
           <p className="footnote-note">
-            An open-source personal website{" "}
+            {__SITE_COMMIT__ && (
+              <a
+                className="footnote-commit"
+                href={`${profile.siteSource}/commit/${__SITE_COMMIT__}`}
+                aria-label={`Built from commit ${__SITE_COMMIT__.slice(0, 7)}`}
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="8" cy="8" r="2.75" />
+                  <path d="M1 8h4.25M10.75 8H15" />
+                </svg>
+                {__SITE_COMMIT__.slice(0, 7)}
+              </a>
+            )}
             <a href={profile.siteSource}>
-              Steal my code <span aria-hidden="true">↗</span>
+              Steal my code, I don’t mind <span aria-hidden="true">↗</span>
             </a>
           </p>
         </footer>

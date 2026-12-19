@@ -137,9 +137,11 @@ main:focus { outline: none; }
 
 /* Footnote */
 .footnote { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; margin-top: 49px; padding-top: 20px; border-top: 1px solid var(--line); text-align: right; }
-.footnote-path { font: 13px/20px var(--mono); color: #f7f1e3; }
-.footnote-note { color: var(--dim); }
-.footnote-note a { margin-left: 4px; font-size: 13px; line-height: 22px; color: var(--accent); }
+.footnote-note { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 28px; font-size: 13px; line-height: 22px; }
+.footnote-note a { color: var(--accent); }
+.footnote-note .footnote-commit { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.footnote-note .footnote-commit:hover { color: var(--meta); }
+.footnote-commit svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .footnote-elsewhere { display: none; }
 
 @container (max-width: 600px) {

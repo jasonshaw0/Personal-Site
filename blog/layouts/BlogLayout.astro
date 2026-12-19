@@ -68,8 +68,14 @@ const imageUrl = new URL(image, Astro.site)
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
     <footer class="blog-footer shell">
-      <p class="footnote-path">~/jason-shaw.com</p>
-      <p>An open-source personal website <a href="https://github.com/jasonshaw0/Personal-Site">Steal my code <span aria-hidden="true">↗</span></a></p>
+      <p>
+        {__SITE_COMMIT__ && (
+          <a class="footnote-commit" href={`https://github.com/jasonshaw0/Personal-Site/commit/${__SITE_COMMIT__}`} aria-label={`Built from commit ${__SITE_COMMIT__.slice(0, 7)}`}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.75" /><path d="M1 8h4.25M10.75 8H15" /></svg>{__SITE_COMMIT__.slice(0, 7)}
+          </a>
+        )}
+        <a href="https://github.com/jasonshaw0/Personal-Site">Steal my code, I don’t mind <span aria-hidden="true">↗</span></a>
+      </p>
     </footer>
   </body>
 </html>
