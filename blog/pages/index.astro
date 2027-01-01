@@ -33,6 +33,11 @@ const sections = [
     <meta property="og:description" content="A software developer with a background in electrical engineering and hardware. From firmware to frontend." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jason-shaw.com/" />
+    <meta property="og:image" content="https://www.jason-shaw.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jason Shaw" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://www.jason-shaw.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Jason Shaw · Writing" href="/rss.xml" />
@@ -62,7 +67,7 @@ const sections = [
           <div class="project-grid">
             {featuredProjects.map((project, index) => <article class="project">
               <ProjectFigure project={project} eager={index < 2} />
-              <h3>{project.title}</h3>
+              <h3><a href={project.links[0].href}>{project.title}</a></h3>
               <p class="project-description">{project.before && <span class="strong">{project.before}</span>}<em>{project.lead}</em>{project.after}</p>
               <p class="data">{project.meta.join(' · ')}</p>
               <ul class="links" aria-label={`${project.title} links`}>

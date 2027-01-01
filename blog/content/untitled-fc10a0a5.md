@@ -1,7 +1,7 @@
 ---
 title: Notes from somewhere... Sometimes.
 description: This space and what I plan to do with it.
-slug: untitled-fc10a0a5
+slug: notes-from-somewhere
 date: 2026-11-29
 tags: []
 featured: true

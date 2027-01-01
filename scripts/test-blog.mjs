@@ -149,6 +149,15 @@ Inline $x^2$ and more.`, 'mdx')
     assert(section.children().length > 1, `${home(link).text()} must have its content in the HTML`)
   }
   assert.equal(home('.project h3').length, 4)
+  for (const project of home('.project').get()) {
+    const first = home(project).find('.links a').first().attr('href')
+    assert(first, 'Each featured project needs a link')
+    assert.equal(home(project).find('h3 a').attr('href'), first, 'A project title opens its first link')
+    assert.equal(home(project).find('.figure-link').attr('href'), first, 'A project figure opens the same link as its title')
+  }
+  assert.equal(home('.capture img:not([src$=".webp"])').length, 0, 'Screenshots must ship as WebP')
+  const shareImage = new URL(home('meta[property="og:image"]').attr('content')).pathname
+  assert(await exists(`dist${shareImage}`), 'The homepage sharing image must exist')
   assert.deepEqual(home('.writing-row h3 a').map((_, link) => home(link).attr('href')).get(),
     ['mdx', 'markdown', 'hardware'].map(name => `/blog/${prefix}${name}`), 'The homepage lists published posts, newest first')
   assert.equal(home('.contact-form :is(input, textarea)[required]').length, 3)
@@ -174,6 +183,11 @@ Inline $x^2$ and more.`, 'mdx')
     assert.equal(index('.post-meta ul:not(:has(li))').length, 0, 'Untagged posts must not leave an empty tag list')
     assert.equal((await html('projects/index.html'))('.project-links:not(:has(li))').length, 0, 'Projects without links must not leave an empty list')
     assert.equal((await html('404.html'))('nav [aria-current]').length, 0, 'The 404 page is not part of any section')
+    for (const line of (await readFile('dist/_redirects', 'utf8')).split(/\r?\n/).filter(line => line && !line.startsWith('#'))) {
+      const [from, to] = line.split(/\s+/)
+      assert.equal(await exists(`dist${from}`), false, `${from} redirects, so it can't also be a page`)
+      assert(await exists(`dist${to}/index.html`), `${from} redirects to a missing page`)
+    }
     console.log('Clean build restored; empty state and removal of unpublished pages verified.')
   } else {
     console.log('Review build remains in dist/ with clearly marked temporary examples. Run npm run build before deployment. Fixture source files have been removed.')

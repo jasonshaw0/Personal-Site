@@ -50,9 +50,11 @@ main:focus { outline: none; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; padding-top: 32px; }
 .project { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .project-figure { position: relative; aspect-ratio: 384 / 248; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.figure-link { position: absolute; inset: 0; }
 .capture img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-50%) var(--crop); transition: transform .2s ease; }
-.capture:hover img, .project:focus-within .capture img { transform: translateY(-50%) translate(0, 0) scale(1); }
+.project:has(.figure-link:hover, h3 a:hover, :focus-visible) .capture img { transform: translateY(-50%) translate(0, 0) scale(1); }
 .project h3 { padding-top: 6px; font: 500 21px/28px var(--serif); letter-spacing: -.005em; color: var(--text); }
+.project:has(.figure-link:hover) h3 a, .project h3 a:hover { color: var(--accent); }
 .project-description { font: 400 17px/26px var(--serif); color: var(--text-secondary); text-wrap: pretty; }
 .project-description em, .project-description .strong { color: var(--text); }
 .links { display: flex; flex-wrap: wrap; gap: 0 20px; }

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import type { FeaturedProject } from '../content'
 import SpanwatchDiagram from './SpanwatchDiagram.astro'
 import cadHarness from '../assets/projects/cad-harness.png'
@@ -19,10 +20,13 @@ const captures = {
   textype: { image: textype, crop: 'translate(0, -3.6%) scale(2)' },
 }
 const capture = project.figure === 'spanwatch' ? undefined : captures[project.figure]
+// Mouse and touch only: keyboards and screen readers already have the title's link.
+const figureLink = { class: 'figure-link', href: project.links[0].href, tabindex: -1, 'aria-hidden': 'true' } as const
 ---
 {capture
   ? <figure class="project-figure capture" style={`--crop: ${capture.crop}`}>
-      <img src={capture.image.src} width={capture.image.width} height={capture.image.height} alt={project.figureAlt}
-        loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <Image src={capture.image} width={1440} format="webp" quality={82} alt={project.figureAlt}
+        loading={eager ? 'eager' : 'lazy'} />
+      <a {...figureLink}></a>
     </figure>
-  : <figure class="project-figure"><SpanwatchDiagram label={project.figureAlt} /></figure>}
+  : <figure class="project-figure"><SpanwatchDiagram label={project.figureAlt} /><a {...figureLink}></a></figure>}
