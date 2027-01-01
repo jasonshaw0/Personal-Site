@@ -1,6 +1,5 @@
 node_modules/
 dist/
-.blog-dist/
 .astro/
 .wrangler/
 .env

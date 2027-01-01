@@ -1,0 +1,28 @@
+---
+import type { FeaturedProject } from '../content'
+import SpanwatchDiagram from './SpanwatchDiagram.astro'
+import cadHarness from '../assets/projects/cad-harness.png'
+import crustacean from '../assets/projects/crustacean.png'
+import textype from '../assets/projects/textype.png'
+
+interface Props {
+  project: FeaturedProject
+  eager: boolean
+}
+const { project, eager } = Astro.props
+
+// Each capture rests cropped and eases to the full frame on hover. The crop is
+// a transform of the uncropped image so the change can animate.
+const captures = {
+  cad: { image: cadHarness, crop: 'translate(-12.5%, 0) scale(1.25)' },
+  crustacean: { image: crustacean, crop: 'translate(2.8%, 0) scale(1.1236)' },
+  textype: { image: textype, crop: 'translate(0, -3.6%) scale(2)' },
+}
+const capture = project.figure === 'spanwatch' ? undefined : captures[project.figure]
+---
+{capture
+  ? <figure class="project-figure capture" style={`--crop: ${capture.crop}`}>
+      <img src={capture.image.src} width={capture.image.width} height={capture.image.height} alt={project.figureAlt}
+        loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </figure>
+  : <figure class="project-figure"><SpanwatchDiagram label={project.figureAlt} /></figure>}

@@ -13,9 +13,7 @@ const run = (file, args) => {
   assert.equal(result.status, 0, `${file} ${args.join(' ')} failed`)
 }
 const build = () => {
-  run('node_modules/vite/bin/vite.js', ['build'])
   run('node_modules/astro/bin/astro.mjs', ['build', ...(process.env.BLOG_CONTENT_DIR ? ['--config', 'scripts/astro-test.config.mjs'] : [])])
-  run('scripts/merge-build.mjs', [])
 }
 const exists = async file => { try { await access(file); return true } catch { return false } }
 const html = async file => load(await readFile(path.join('dist', file), 'utf8'))
@@ -142,7 +140,18 @@ Inline $x^2$ and more.`, 'mdx')
     assert(!sitemap.xml().includes(slug), `Unpublished article in sitemap: ${slug}`)
   }
   assert.equal((await html('404.html'))('meta[name="robots"]').attr('content'), 'noindex, follow')
-  assert((await readFile('dist/index.html', 'utf8')).includes('id="root"'), 'Portfolio entry missing')
+  const home = await html('index.html')
+  assert.equal(home('h1').text(), 'Jason Shaw')
+  assert.equal(home('.page-nav a').length, 5)
+  for (const link of home('.page-nav a').get()) {
+    const section = home(`section${home(link).attr('href')}`)
+    assert.equal(section.length, 1, `${home(link).text()} must link to a section`)
+    assert(section.children().length > 1, `${home(link).text()} must have its content in the HTML`)
+  }
+  assert.equal(home('.project h3').length, 4)
+  assert.deepEqual(home('.writing-row h3 a').map((_, link) => home(link).attr('href')).get(),
+    ['mdx', 'markdown', 'hardware'].map(name => `/blog/${prefix}${name}`), 'The homepage lists published posts, newest first')
+  assert.equal(home('.contact-form :is(input, textarea)[required]').length, 3)
   const allFiles = await readdir('dist', { recursive: true })
   for (const file of allFiles.filter(file => /\.(html|js|xml|json|md|mdx)$/.test(file))) {
     assert(!/DRAFT_SENTINEL|FUTURE_SENTINEL|SecretDraftTag/.test(await readFile(path.join('dist', file), 'utf8')), `Draft data leaked into ${file}`)

@@ -4,15 +4,14 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
-    "types": ["vite/client", "@cloudflare/workers-types", "node"],
+    "types": ["@cloudflare/workers-types", "node"],
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src", "vite.config.ts", "scripts/vite-posts.ts", "worker", "worker-configuration.d.ts", "contact-configuration.d.ts"]
+  "include": ["worker", "worker-configuration.d.ts", "contact-configuration.d.ts"]
 }

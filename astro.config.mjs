@@ -8,7 +8,7 @@ import { siteCommit } from './scripts/site-commit.mjs'
 export default defineConfig({
   site: 'https://www.jason-shaw.com',
   srcDir: './blog',
-  outDir: './.blog-dist',
+  outDir: './dist',
   publicDir: './public',
   output: 'static',
   trailingSlash: 'never',
@@ -23,5 +23,8 @@ export default defineConfig({
   },
   server: { host: '127.0.0.1', port: 4321 },
   devToolbar: { enabled: false },
-  vite: { cacheDir: './node_modules/.vite-blog', define: { __SITE_COMMIT__: JSON.stringify(siteCommit()) } },
+  vite: {
+    define: { __SITE_COMMIT__: JSON.stringify(siteCommit()) },
+    server: { proxy: { '/api/contact': { target: 'https://contact.jason-shaw.com', changeOrigin: true } } },
+  },
 })

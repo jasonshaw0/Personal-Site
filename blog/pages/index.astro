@@ -1,0 +1,175 @@
+---
+import '@fontsource-variable/newsreader/wght.css'
+import '@fontsource-variable/newsreader/wght-italic.css'
+import '@fontsource-variable/instrument-sans'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '../../src/tokens.css'
+import '../../src/site.css'
+import { about, backgroundAreas, featuredProjects, profile, teaching } from '../../src/content'
+import { publishedPosts, postUrl } from '../lib/posts'
+import ContactForm from '../../src/components/ContactForm.astro'
+import ElsewhereLinks from '../../src/components/ElsewhereLinks.astro'
+import ProjectFigure from '../../src/components/ProjectFigure.astro'
+import Section from '../../src/components/Section.astro'
+
+const posts = await publishedPosts()
+const postDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const sections = [
+  { id: 'projects', name: 'Projects' },
+  { id: 'background', name: 'Technical background' },
+  { id: 'writing', name: 'Writing' },
+  { id: 'about', name: 'About' },
+  { id: 'contact', name: 'Contact' },
+]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111314" />
+    <meta name="description" content="Jason Shaw is a software developer with a background in electrical engineering and hardware. Projects, technical background, writing, and contact." />
+    <meta property="og:title" content="Jason Shaw" />
+    <meta property="og:description" content="A software developer with a background in electrical engineering and hardware. From firmware to frontend." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.jason-shaw.com/" />
+    <link rel="canonical" href="https://www.jason-shaw.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Jason Shaw · Writing" href="/rss.xml" />
+    <title>Jason Shaw</title>
+    <noscript><style is:inline>.contact-form { display: none !important; }</style></noscript>
+  </head>
+  <body>
+    <div class="site">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="sidebar">
+        <h1 class="name">Jason Shaw</h1>
+        <p class="lead"><span>I’m a software developer with a background in electrical engineering and hardware.</span> From firmware to frontend, you’ll find my code running at every layer of the stack.</p>
+        <nav class="page-nav" aria-label="On this page">
+          <ul>
+            {sections.map((section, index) => <li><a href={`#${section.id}`} aria-current={index === 0 ? 'location' : undefined}>{section.name}</a></li>)}
+          </ul>
+        </nav>
+        <div class="elsewhere">
+          <h2>Elsewhere</h2>
+          <ElsewhereLinks />
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <Section id="projects" title="Featured Projects">
+          <a slot="action" class="head-link" href="/projects">All projects <span aria-hidden="true">→</span></a>
+          <div class="project-grid">
+            {featuredProjects.map((project, index) => <article class="project">
+              <ProjectFigure project={project} eager={index < 2} />
+              <h3>{project.title}</h3>
+              <p class="project-description">{project.before && <span class="strong">{project.before}</span>}<em>{project.lead}</em>{project.after}</p>
+              <p class="data">{project.meta.join(' · ')}</p>
+              <ul class="links" aria-label={`${project.title} links`}>
+                {project.links.map(link => <li><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
+              </ul>
+            </article>)}
+          </div>
+        </Section>
+
+        <Section id="background" title="Technical background">
+          {backgroundAreas.map(area => <div class="area">
+            <div class="area-summary">
+              <h3>{area.title}</h3>
+              <p>{area.summary}</p>
+            </div>
+            <div class="area-body">
+              <ul class="capabilities">
+                {area.capabilities.map(capability => <li>
+                  <span class="capability">{capability.name}</span>
+                  {capability.evidence && <span class="evidence">{capability.evidence}</span>}
+                </li>)}
+              </ul>
+              <dl class="stack">
+                {area.stack.map(line => <div>
+                  <dt>{line.label}</dt>
+                  <dd>{line.items.map(item => item.replaceAll(' ', '\u00a0')).join('\u00a0· ')}</dd>
+                </div>)}
+              </dl>
+              {area.learning && <p class="learning">Learning: {area.learning.join(', ')}</p>}
+            </div>
+          </div>)}
+          <div class="area teaching">
+            <div class="area-summary">
+              <h3>Teaching</h3>
+              <p>{teaching.place}</p>
+              <p class="data">{teaching.duration}</p>
+            </div>
+            <div class="area-body">
+              <p class="role">{teaching.role}</p>
+              <p class="teaching-text">{teaching.description}</p>
+              <a class="accent-link" href={teaching.link.href}>{teaching.link.label} <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="writing" title="Writing">
+          <a slot="action" class="head-link" href="/blog">All writing <span aria-hidden="true">→</span></a>
+          <ul class="writing-list">
+            {posts.map(post => <li class="writing-row">
+              <time class="data" datetime={post.data.date.toISOString().slice(0, 10)}>{postDate.format(post.data.date)}</time>
+              <div>
+                <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+              </div>
+            </li>)}
+          </ul>
+        </Section>
+
+        <Section id="about" title="About">
+          <div class="about">
+            {about.map(paragraph => <p>{paragraph}</p>)}
+          </div>
+        </Section>
+
+        <Section id="contact" title="Contact">
+          <div class="contact">
+            <p id="contact-intro" class="contact-intro">Questions about a project, a role, or something you’re building are welcome.</p>
+            <ContactForm />
+          </div>
+        </Section>
+
+        <footer class="footnote">
+          <nav class="footnote-elsewhere" aria-label="Elsewhere"><ElsewhereLinks /></nav>
+          <p class="footnote-note">
+            {__SITE_COMMIT__ && <a class="footnote-commit" href={`${profile.siteSource}/commit/${__SITE_COMMIT__}`} aria-label={`Built from commit ${__SITE_COMMIT__.slice(0, 7)}`}>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.75" /><path d="M1 8h4.25M10.75 8H15" /></svg>{__SITE_COMMIT__.slice(0, 7)}
+            </a>}
+            <a href={profile.siteSource}>Steal my code, I don’t mind <span aria-hidden="true">↗</span></a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // Mark the section being read in the sidebar.
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.page-nav a')]
+      const sections = links.map(link => document.querySelector(link.hash)!)
+      let frame = 0
+
+      function update() {
+        frame = 0
+        const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+        const reached = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .3)
+        const current = atBottom ? links.length - 1 : Math.max(0, reached)
+        links.forEach((link, index) => {
+          if (index === current) link.setAttribute('aria-current', 'location')
+          else link.removeAttribute('aria-current')
+        })
+      }
+      const schedule = () => { frame ||= requestAnimationFrame(update) }
+
+      update()
+      addEventListener('scroll', schedule, { passive: true })
+      addEventListener('resize', schedule)
+
+      // Glide between sections once loaded, but go straight to a section the page opens on.
+      addEventListener('load', () => document.documentElement.classList.add('loaded'))
+    </script>
+  </body>
+</html>

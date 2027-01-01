@@ -13,6 +13,6 @@ test('preserves static routes, redirects, missing article status, and missing as
     const requests: string[] = []
     const env = { ASSETS: { fetch: async (request: Request) => { requests.push(new URL(request.url).pathname); return new Response('static', { status }) } } } as unknown as Env
     assert.equal((await worker.fetch(new Request(`https://www.jason-shaw.com${pathname}`), env)).status, status)
-    assert.deepEqual(requests, [pathname], 'Must not fall back to the portfolio shell')
+    assert.deepEqual(requests, [pathname], 'Must not fall back to another page')
   }
 })

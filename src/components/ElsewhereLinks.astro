@@ -1,0 +1,11 @@
+---
+import { profile } from '../content'
+const links = [
+  { label: 'GitHub', href: profile.github },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'RSS', href: '/rss.xml' },
+]
+---
+<ul>
+  {links.map(link => <li><a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a></li>)}
+</ul>

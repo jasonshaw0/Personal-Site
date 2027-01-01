@@ -8,7 +8,7 @@ export default {
   ...config,
   root,
   srcDir: fileURLToPath(new URL('../blog/', import.meta.url)),
-  outDir: fileURLToPath(new URL('../.blog-dist/', import.meta.url)),
+  outDir: fileURLToPath(new URL('../dist/', import.meta.url)),
   cacheDir: path.join(root, '.cache'),
   publicDir: fileURLToPath(new URL('../public/', import.meta.url)),
   vite: { ...config.vite, cacheDir: path.join(root, '.vite') },
