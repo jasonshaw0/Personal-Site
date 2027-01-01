@@ -16,7 +16,7 @@ interface Props {
   index?: boolean
   section?: 'writing' | 'projects'
 }
-const { title, description, image = '/blog-og.png', article, noindex = false, index = false, section = 'writing' } = Astro.props
+const { title, description, image = '/blog-og.png', article, noindex = false, index = false, section } = Astro.props
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site)
 const imageUrl = new URL(image, Astro.site)
 ---

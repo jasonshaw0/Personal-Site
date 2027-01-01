@@ -16,7 +16,7 @@ main:focus { outline: none; }
 
 /* Layout: sticky sidebar beside a single scrolling column. */
 .site { display: grid; grid-template-columns: 296px minmax(0, 792px); gap: 72px; justify-content: center; padding: 0 40px 44px; }
-.sidebar { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 28px; padding: 95px 0 32px; }
+.sidebar { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 28px; padding: 91.5px 0 32px; /* Top padding puts the name on the first section heading's baseline. */ }
 .main { padding-top: 104px; container-type: inline-size; min-width: 0; }
 
 /* Sidebar */
@@ -157,6 +157,7 @@ main:focus { outline: none; }
 
 @media (max-width: 1180px) {
   .site { grid-template-columns: 256px minmax(0, 792px); gap: 48px; }
+  .sidebar { padding-top: 96px; }
   .name { font-size: 42px; line-height: 46px; }
   .lead span { font-size: 19px; line-height: 28px; }
 }

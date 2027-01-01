@@ -15,8 +15,6 @@ toc: true
 status: published
 ---
 
-# Against the TRACE Act
-
 On December 9, 2026, Representatives Josh Gottheimer (D-NJ) and John Moolenaar (R-MI) introduced the [TRACE Act](https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools) (H.R. 11301), a bill that would make platforms like Hugging Face and GitHub verify the identity of anyone who uploads or downloads certain AI models. I think Congress should reject it outright.
 
 The bill has sponsors from both parties. That doesn't make it legitimate. Overreach is still overreach when both parties sign off on it.

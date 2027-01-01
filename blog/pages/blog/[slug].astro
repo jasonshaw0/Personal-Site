@@ -10,18 +10,19 @@ export async function getStaticPaths() {
 const { post, newer, older, related } = Astro.props
 const { Content, headings } = await render(post)
 const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 3)
+const hasToc = post.data.toc && toc.length >= 3
 ---
-<BlogLayout title={post.data.title} description={post.data.description} image={post.data.cover} article={{ date: post.data.date, updated: post.data.updated, tags: post.data.tags }}>
+<BlogLayout title={post.data.title} description={post.data.description} image={post.data.cover} section="writing" article={{ date: post.data.date, updated: post.data.updated, tags: post.data.tags }}>
   <div class="article-top"><a class="back-link" href="/blog#archive">← All writing</a><span class="eyebrow">NOTES BY JASON SHAW</span></div>
-  <article>
+  <article class:list={{ 'has-toc': hasToc }}>
     <header class="article-header">
       <div class="article-tags">{post.data.tags.map(tag => <span>{tag}</span>)}</div>
       <h1>{post.data.title}</h1><p class="article-deck">{post.data.description}</p>
       <div class="article-byline"><span>Jason Shaw</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span>{readingTime(post)} min read</span>{post.data.updated && <span>Updated {formatDate(post.data.updated)}</span>}</div>
     </header>
     {post.data.cover && <figure class="article-cover"><img src={post.data.cover} alt={post.data.coverAlt} fetchpriority="high"/>{post.data.coverCaption && <figcaption>{post.data.coverCaption}</figcaption>}</figure>}
-    <div class:list={['reading-layout', { 'has-toc': post.data.toc && toc.length >= 3 }]}>
-      {post.data.toc && toc.length >= 3 && <aside class="table-of-contents"><details open><summary>On this page</summary><nav aria-label="Table of contents"><ol>{toc.map(heading => <li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
+    <div class="reading-layout">
+      {hasToc && <aside class="table-of-contents"><details open><summary>On this page</summary><nav aria-label="Table of contents"><ol>{toc.map(heading => <li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
       <div class="prose"><Content /></div>
     </div>
     <div class="article-end"><span class="eyebrow">END OF NOTE</span><a href="/blog#archive">Back to the archive ↗</a></div>

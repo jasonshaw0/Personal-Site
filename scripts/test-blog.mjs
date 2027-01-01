@@ -159,6 +159,12 @@ Inline $x^2$ and more.`, 'mdx')
     if (!index('[data-entry]').length) assert.equal(index('.empty-state').length, 1)
     assert.equal(await exists('dist/blog/verification-markdown'), false, 'A stale verification page survived rebuild')
     assert(!load(await readFile('dist/rss.xml', 'utf8'), { xml: true })('item').text().includes('Verification example:'))
+    for (const href of index('.post-summary h3 a').map((_, link) => index(link).attr('href')).get()) {
+      assert.equal((await html(`${href}/index.html`))('h1').length, 1, `${href} must show its title once; don't repeat it as a # heading in the body`)
+    }
+    assert.equal(index('.post-meta ul:not(:has(li))').length, 0, 'Untagged posts must not leave an empty tag list')
+    assert.equal((await html('projects/index.html'))('.project-links:not(:has(li))').length, 0, 'Projects without links must not leave an empty list')
+    assert.equal((await html('404.html'))('nav [aria-current]').length, 0, 'The 404 page is not part of any section')
     console.log('Clean build restored; empty state and removal of unpublished pages verified.')
   } else {
     console.log('Review build remains in dist/ with clearly marked temporary examples. Run npm run build before deployment. Fixture source files have been removed.')

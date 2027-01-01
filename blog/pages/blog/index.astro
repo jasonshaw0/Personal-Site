@@ -5,7 +5,7 @@ import { publishedPosts } from '../../lib/posts'
 const posts = await publishedPosts()
 const years = [...new Set(posts.map(post => post.data.date.getUTCFullYear()))]
 ---
-<BlogLayout title="Writing" description="Notes on software, engineering, and things I’m working on. Writing by Jason Shaw." index>
+<BlogLayout title="Writing" description="Notes on software, engineering, and things I’m working on. Writing by Jason Shaw." section="writing" index>
   <div class="writing-index">
   <header class="writing-intro">
     <h1>Writing</h1>
