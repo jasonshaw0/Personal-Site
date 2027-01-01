@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
-import type { MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import {
   about,
   backgroundAreas,
@@ -38,32 +37,6 @@ const ElsewhereLinks = () => (
   </ul>
 );
 
-const storageKey = "collapsed-sections";
-const plural = (count: number, word: string) =>
-  `${count} ${word}${count === 1 ? "" : "s"}`;
-const summaries: Record<SectionId, string> = {
-  projects: plural(featuredProjects.length, "featured project"),
-  background: "Software, hardware and teaching",
-  writing: plural(posts.length, "post"),
-  about: "Where I came from and what I like",
-  contact: "A short form that goes to my inbox",
-};
-
-function readCollapsed(): SectionId[] {
-  try {
-    const stored: unknown = JSON.parse(
-      localStorage.getItem(storageKey) ?? "[]",
-    );
-    return Array.isArray(stored)
-      ? stored.filter((id): id is SectionId =>
-          sections.some((section) => section.id === id),
-        )
-      : [];
-  } catch {
-    return [];
-  }
-}
-
 function useActiveSection() {
   const [active, setActive] = useState<SectionId>("projects");
   useEffect(() => {
@@ -100,67 +73,18 @@ function useActiveSection() {
 }
 
 export function App() {
-  const [collapsed, setCollapsed] = useState<SectionId[]>(readCollapsed);
   const active = useActiveSection();
 
+  // The browser looks for a linked section before React has rendered it.
   useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(collapsed));
-    } catch {
-      /* Storage is optional. */
-    }
-  }, [collapsed]);
-
-  const setOpen = useCallback((id: SectionId, open: boolean) => {
-    setCollapsed((current) =>
-      open
-        ? current.filter((item) => item !== id)
-        : current.includes(id)
-          ? current
-          : [...current, id],
-    );
+    document
+      .getElementById(window.location.hash.slice(1))
+      ?.scrollIntoView({ behavior: "instant" });
   }, []);
-
-  // A link to a collapsed section opens it first.
-  useEffect(() => {
-    const openFromHash = () => {
-      const id = window.location.hash.slice(1);
-      if (sections.some((section) => section.id === id))
-        setOpen(id as SectionId, true);
-    };
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-    return () => window.removeEventListener("hashchange", openFromHash);
-  }, [setOpen]);
-
-  function jump(event: MouseEvent<HTMLAnchorElement>, id: SectionId) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-      return;
-    event.preventDefault();
-    setOpen(id, true);
-    history.replaceState(null, "", `#${id}`);
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    requestAnimationFrame(() => {
-      document
-        .getElementById(id)
-        ?.scrollIntoView({
-          behavior: reduced ? "auto" : "smooth",
-          block: "start",
-        });
-      document
-        .querySelector<HTMLButtonElement>(`#${id} .section-toggle`)
-        ?.focus({ preventScroll: true });
-    });
-  }
 
   const section = (id: SectionId) => ({
     id,
     title: sections.find((item) => item.id === id)!.name,
-    summary: summaries[id],
-    open: !collapsed.includes(id),
-    onToggle: () => setOpen(id, collapsed.includes(id)),
   });
 
   return (
@@ -185,9 +109,7 @@ export function App() {
                 <a
                   href={`#${item.id}`}
                   aria-current={active === item.id ? "location" : undefined}
-                  onClick={(event) => jump(event, item.id)}
                 >
-                  <span className="marker" aria-hidden="true" />
                   {item.name}
                 </a>
               </li>

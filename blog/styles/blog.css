@@ -72,7 +72,7 @@ h1 > span { color: #909b9e; }
 .archive-year .post-card { grid-template-columns: 130px minmax(0, 1fr); }
 .year-label { padding-top: 37px; color: var(--dim); }
 .archive-year:last-child > div > :last-child .post-card { border-bottom: 0; }
-.article-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 36px 0 55px; }
+.article-top { padding: 36px 0 55px; }
 .back-link { color: var(--muted); font-size: 12px; padding-block: 8px; }
 .article-header { max-width: 720px; margin: 0 auto 48px; }
 .article-tags { display: flex; flex-wrap: wrap; gap: 16px; color: var(--accent); font: 11px/1.8 var(--mono); margin-bottom: 24px; }
@@ -162,7 +162,7 @@ figcaption { color: var(--muted); font-size: 12px; text-align: center; margin-to
 .prose caption { text-align: left; color: var(--muted); margin-bottom: 12px; }
 .prose input[type='checkbox'] { accent-color: var(--accent); }
 .prose .footnotes { font-size: 14px; border-top: 1px solid var(--line); margin-top: 3em; padding-top: 2em; }
-.article-end { max-width: 720px; margin: 55px auto 0; border-top: 1px solid var(--line); padding: 25px 0 45px; display: flex; justify-content: space-between; gap: 20px; }
+.article-end { max-width: 720px; margin: 55px auto 0; border-top: 1px solid var(--line); padding: 25px 0 45px; }
 .article-end a { color: var(--accent); font-size: 12px; }
 .article-pagination { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 30px 0; border-block: 1px solid var(--line); margin-bottom: 50px; }
 .article-pagination a { display: flex; flex-direction: column; gap: 12px; font-family: var(--serif); font-size: 21px; line-height: 1.4; }
@@ -226,7 +226,6 @@ figcaption { color: var(--muted); font-size: 12px; text-align: center; margin-to
   .featured-post .post-date { display: flex; justify-content: space-between; gap: 12px; }
   .post-date > span { margin: 0; }
   .article-top { padding: 24px 0 30px; }
-  .article-top > .eyebrow { font-size: 8px; }
   .article-header { margin-bottom: 32px; }
   .article-header h1 { font-size: 38px; }
   .article-deck { font-size: 18px; margin: 20px 0 25px; }

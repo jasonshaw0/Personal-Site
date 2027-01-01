@@ -13,7 +13,7 @@ const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 
 const hasToc = post.data.toc && toc.length >= 3
 ---
 <BlogLayout title={post.data.title} description={post.data.description} image={post.data.cover} section="writing" article={{ date: post.data.date, updated: post.data.updated, tags: post.data.tags }}>
-  <div class="article-top"><a class="back-link" href="/blog#archive">← All writing</a><span class="eyebrow">NOTES BY JASON SHAW</span></div>
+  <div class="article-top"><a class="back-link" href="/blog#archive">← All writing</a></div>
   <article class:list={{ 'has-toc': hasToc }}>
     <header class="article-header">
       <div class="article-tags">{post.data.tags.map(tag => <span>{tag}</span>)}</div>
@@ -25,7 +25,7 @@ const hasToc = post.data.toc && toc.length >= 3
       {hasToc && <aside class="table-of-contents"><details open><summary>On this page</summary><nav aria-label="Table of contents"><ol>{toc.map(heading => <li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
       <div class="prose"><Content /></div>
     </div>
-    <div class="article-end"><span class="eyebrow">END OF NOTE</span><a href="/blog#archive">Back to the archive ↗</a></div>
+    <div class="article-end"><a href="/blog#archive">Back to the archive ↗</a></div>
   </article>
   {(older || newer) && <nav class="article-pagination" aria-label="More writing">{older ? <a href={postUrl(older)}><span class="eyebrow">← OLDER NOTE</span><span>{older.data.title}</span></a> : <div/>}{newer && <a href={postUrl(newer)}><span class="eyebrow">NEWER NOTE →</span><span>{newer.data.title}</span></a>}</nav>}
   {related.length > 0 && <section class="related" aria-labelledby="related-title"><h2 id="related-title">Connected notes</h2>{related.map(item => <PostCard post={item}/>)}</section>}
